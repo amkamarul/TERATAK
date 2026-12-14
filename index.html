@@ -72,7 +72,10 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">SnapLedger • TERATAK</h1>
             <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700">V2</span>
           </div>
-          <p class="text-[11px] text-slate-500 font-medium hidden sm:block">4-Point Perspective Flatten • A4 PDF Print • Sheets & Drive Sync</p>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block leading-tight">4-Point Perspective Flatten • A4 PDF Print • Sheets &amp; Drive Sync</p>
+          <p class="text-[10px] text-slate-400 font-medium tracking-wide leading-tight mt-0.5">
+            Developed by <span class="font-semibold text-slate-500">K.A.M</span> 2026
+          </p>
         </div>
       </div>
 
@@ -84,8 +87,8 @@
 
         <button id="openSetupBtn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all active:scale-[0.98] cursor-pointer">
           <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="syncStatusText" class="hidden sm:inline">Setup & Sync</span>
-          <span class="sm:hidden">Setup</span>
+          <span id="syncStatusText" class="hidden sm:inline">Cloud Sync</span>
+          <span class="sm:hidden">Sync</span>
           <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -509,15 +512,15 @@
 
   <!-- ==================== SETTINGS & GOOGLE SYNC MODAL ==================== -->
   <div id="setupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-xl border border-slate-200 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-xl border border-slate-200 overflow-hidden my-auto max-h-[90vh] flex flex-col">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <i data-lucide="settings-2" class="w-5 h-5"></i>
+            <i data-lucide="cloud-cog" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base">AI OCR & Google Cloud Setup (TERATAK)</h3>
-            <p class="text-xs text-slate-500">Configure Gemini API key, Drive PDF/JPG format & Sheets sync</p>
+            <h3 class="font-bold text-slate-900 text-base">Google Cloud & AI OCR Connection</h3>
+            <p class="text-xs text-slate-500">AI OCR runs securely via Apps Script — no API key needed on devices</p>
           </div>
         </div>
         <button id="closeSetupModal" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">
@@ -525,32 +528,19 @@
         </button>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-5 text-sm">
-        <!-- 1. Gemini API Key -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <label for="geminiKeyInput" class="block text-xs font-bold uppercase tracking-wider text-slate-800">
-              1. Gemini API Key (For AI Receipt OCR & Auto-Corner Detection)
-            </label>
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1">
-              Get Free Key
-              <i data-lucide="external-link" class="w-3 h-3"></i>
-            </a>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-4 flex items-start gap-3">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <div class="text-xs text-emerald-900 space-y-1">
+            <p class="font-bold">Zero-Key Shared Mode Active</p>
+            <p>Both AI receipt scanning and Drive/Sheets uploads route directly through your Google Apps Script backend. Friends opening this link can scan immediately without entering any API key.</p>
           </div>
-          <div class="relative">
-            <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." autocomplete="off" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono">
-            <button id="toggleGeminiKeyBtn" type="button" title="Show/Hide Key" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 cursor-pointer">
-              <i data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <p class="text-xs text-slate-500">Stored privately in your browser's <code class="bg-slate-200/70 px-1 rounded">localStorage</code> — never uploaded to GitHub.</p>
         </div>
 
-        <!-- 2. Google Drive Format & Webhook URL -->
         <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <label for="driveFormatSelect" class="text-xs font-bold uppercase tracking-wider text-indigo-900">
-              2. Google Drive Upload Format
+              Google Drive Upload Format
             </label>
             <select id="driveFormatSelect" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-indigo-900 outline-none cursor-pointer">
               <option value="pdf_only">A4 Print-Ready PDF Only (.pdf)</option>
@@ -560,98 +550,17 @@
           <p class="text-xs text-indigo-700">Files save to <strong>SnapLedger Receipts-TERATAK</strong> as: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">YYYY_MM_DD - Merchant (5 words)_TERATAK.pdf</code></p>
 
           <label for="webhookUrlInput" class="block text-xs font-bold uppercase tracking-wider text-indigo-900 pt-1">
-            3. Google Apps Script Web App URL (SnapLedger-TERATAK)
+            Google Apps Script Web App URL (SnapLedger-TERATAK)
           </label>
           <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs text-indigo-700">Leave blank to use offline/local mode.</p>
-            <div class="flex items-center gap-2">
-              <button id="testWebhookBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors cursor-pointer">
-                Test Google Sync
-              </button>
-              <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer">
-                Save Settings
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- V2 Google Apps Script Code -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">TERATAK V2 Google Apps Script (Code.gs)</span>
-            <button id="copyScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              Copy V2 Script
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button id="testWebhookBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors cursor-pointer">
+              Test Connection & AI
+            </button>
+            <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+              Save Settings
             </button>
           </div>
-          <p class="text-xs text-slate-500">Paste into <strong>SnapLedger Receipt Teratak</strong> (Extensions → Apps Script) and deploy as a Web App so Drive files save into <code class="bg-slate-100 px-1 rounded">SnapLedger Receipts-TERATAK</code>.</p>
-          <pre id="gasCodeBlock" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] sm:text-xs font-mono overflow-x-auto leading-relaxed select-all">function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    
-    if (data.action === 'test') {
-      return ContentService.createTextOutput(JSON.stringify({
-        status: 'success',
-        message: 'Connected to SnapLedger-TERATAK & Drive (V2)!'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    var folderName = 'SnapLedger Receipts-TERATAK';
-    var folders = DriveApp.getFoldersByName(folderName);
-    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
-
-    var baseName = data.baseFileName || ((data.date || 'NoDate').replace(/-/g, '_') + ' - ' + (data.merchant || 'Receipt') + '_' + (data.account || 'TERATAK'));
-    var primaryFileUrl = '';
-
-    // Save A4 PDF if provided
-    if (data.pdfBase64) {
-      var pdfBytes = Utilities.base64Decode(data.pdfBase64);
-      var pdfBlob = Utilities.newBlob(pdfBytes, 'application/pdf', baseName + '.pdf');
-      var pdfFile = folder.createFile(pdfBlob);
-      primaryFileUrl = pdfFile.getUrl();
-    }
-
-    // Save Flattened JPG if provided
-    if (data.imageBase64) {
-      var imgBytes = Utilities.base64Decode(data.imageBase64);
-      var imgBlob = Utilities.newBlob(imgBytes, data.mimeType || 'image/jpeg', baseName + '.jpg');
-      var imgFile = folder.createFile(imgBlob);
-      if (!primaryFileUrl) primaryFileUrl = imgFile.getUrl();
-    }
-
-    // Append Record to Google Sheet
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName('Receipts') || ss.insertSheet('Receipts');
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Logged At', 'Receipt Date', 'Account / Company', 'Merchant', 'Amount', 'Currency', 'Category', 'Tax Deductible', 'Notes', 'Drive File Link']);
-      sheet.getRange(1, 1, 1, 10).setFontWeight('bold');
-    }
-    
-    sheet.appendRow([
-      new Date(),
-      data.date || '',
-      data.account || 'TERATAK',
-      data.merchant || '',
-      Number(data.amount) || 0,
-      data.currency || 'MYR',
-      data.category || 'Other',
-      data.taxDeductible ? 'Yes' : 'No',
-      data.notes || '',
-      primaryFileUrl
-    ]);
-
-    return ContentService.createTextOutput(JSON.stringify({
-      status: 'success',
-      fileUrl: primaryFileUrl
-    })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      status: 'error',
-      message: err.toString()
-    })).setMimeType(ContentService.MimeType.JSON);
-  }
-}</pre>
         </div>
       </div>
     </div>
@@ -747,20 +656,22 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
-    // ISOLATED TERATAK STORAGE KEYS (Keeps Teratak data separate from main app)
+    // PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW FOR ZERO-SETUP SHARING
+    // =========================================================================
+    const DEFAULT_WEBHOOK_URL = "";
+
+    // =========================================================================
+    // ISOLATED TERATAK STORAGE KEYS
     // =========================================================================
     const STORAGE_KEY_RECEIPTS = 'snapledger_teratak_receipts_v1';
     const STORAGE_KEY_WEBHOOK = 'snapledger_teratak_webhook_v1';
     const STORAGE_KEY_ACCOUNTS = 'snapledger_teratak_accounts_v1';
-    const STORAGE_KEY_GEMINI_KEY = 'snapledger_gemini_key_v1';
     const STORAGE_KEY_DRIVE_FORMAT = 'snapledger_teratak_drive_format_v1';
-    const DEFAULT_GEMINI_API_KEY = "";
 
     let receipts = [];
     let accounts = [];
     let selectedAccount = 'TERATAK';
     let webhookUrl = '';
-    let geminiApiKey = '';
     let driveUploadFormat = 'pdf_only';
 
     // Image & 4-Node Perspective Crop State
@@ -885,14 +796,10 @@
       // Setup Modal
       setupModal: document.getElementById('setupModal'),
       closeSetupModal: document.getElementById('closeSetupModal'),
-      geminiKeyInput: document.getElementById('geminiKeyInput'),
-      toggleGeminiKeyBtn: document.getElementById('toggleGeminiKeyBtn'),
       driveFormatSelect: document.getElementById('driveFormatSelect'),
       webhookUrlInput: document.getElementById('webhookUrlInput'),
       saveSettingsBtn: document.getElementById('saveSettingsBtn'),
       testWebhookBtn: document.getElementById('testWebhookBtn'),
-      copyScriptBtn: document.getElementById('copyScriptBtn'),
-      gasCodeBlock: document.getElementById('gasCodeBlock'),
 
       // Viewer Modal
       viewerModal: document.getElementById('viewerModal'),
@@ -940,18 +847,17 @@
           accounts = ['TERATAK', 'Personal'];
         }
         selectedAccount = accounts[0];
-        webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
-        geminiApiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY) || DEFAULT_GEMINI_API_KEY;
+        webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || DEFAULT_WEBHOOK_URL;
         driveUploadFormat = localStorage.getItem(STORAGE_KEY_DRIVE_FORMAT) || 'pdf_only';
 
         el.webhookUrlInput.value = webhookUrl;
-        el.geminiKeyInput.value = geminiApiKey;
         el.driveFormatSelect.value = driveUploadFormat;
       } catch (err) {
         console.error('Failed to load local storage:', err);
         receipts = [];
         accounts = ['TERATAK', 'Personal'];
         selectedAccount = accounts[0];
+        webhookUrl = DEFAULT_WEBHOOK_URL;
       }
     }
 
@@ -985,7 +891,6 @@
 
     // =========================================================================
     // STANDARDIZED FILENAME FORMATTER
-    // Format: YYYY_MM_DD - Merchant (5 first words)_account/company
     // =========================================================================
     function buildStandardBaseFilename(dateStr, merchantStr, accountStr) {
       const cleanDate = (dateStr || new Date().toISOString().split('T')[0])
@@ -1165,12 +1070,9 @@
       const img = new Image();
       img.onload = () => {
         rawSourceImage = img;
-        // 1. Immediately flatten default frame so preview is ready even if user closes modal
         applyPerspectiveFlatten(false);
-        // 2. Auto-open the 4-node trapezium crop modal right away
         openCropModal();
-        // 3. Run Gemini OCR + 4-corner detection simultaneously in the background
-        runGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
+        runServerGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
       };
       img.src = dataUrl;
     }
@@ -1196,7 +1098,6 @@
       el.cropMaskPolygon.setAttribute('points', pts);
       el.cropPolygonBorder.setAttribute('points', pts);
 
-      // Update perspective third-grid lines inside the trapezium
       const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
       const l1 = lerp(cropCorners[0], cropCorners[3], 1 / 3);
       const r1 = lerp(cropCorners[1], cropCorners[2], 1 / 3);
@@ -1218,7 +1119,6 @@
       el.gridV2.setAttribute('x1', t2.x); el.gridV2.setAttribute('y1', t2.y);
       el.gridV2.setAttribute('x2', b2.x); el.gridV2.setAttribute('y2', b2.y);
 
-      // Position the 4 corner drag handles
       const handles = el.cropImageContainer.querySelectorAll('.crop-handle');
       handles.forEach((handle, idx) => {
         handle.style.left = `${cropCorners[idx].x / 10}%`;
@@ -1247,12 +1147,10 @@
       ctx.rotate(Math.PI / 2);
       ctx.drawImage(rawSourceImage, -rawSourceImage.width / 2, -rawSourceImage.height / 2);
 
-      // Rotate 4 corner coordinates 90 degrees clockwise in 0..1000 space
       const rotatedCorners = cropCorners.map(pt => ({
         x: 1000 - pt.y,
         y: pt.x
       }));
-      // Re-index so [0]=TL, [1]=TR, [2]=BR, [3]=BL
       cropCorners = [rotatedCorners[3], rotatedCorners[0], rotatedCorners[1], rotatedCorners[2]];
       aiSuggestedCorners = null;
 
@@ -1267,10 +1165,9 @@
     }
 
     // =========================================================================
-    // PERSPECTIVE HOMOGRAPHY FLATTENER (TRAPEZIUM -> FLAT RECTANGULAR RECEIPT)
+    // PERSPECTIVE HOMOGRAPHY FLATTENER
     // =========================================================================
     function computeHomographyMatrix(srcPts, dstPts) {
-      // Solves 8x8 system mapping dstPts (u,v) -> srcPts (x,y)
       const A = [];
       const B = [];
       for (let i = 0; i < 4; i++) {
@@ -1284,7 +1181,6 @@
         B.push(y);
       }
 
-      // Gaussian elimination with partial pivoting
       const n = 8;
       for (let i = 0; i < n; i++) {
         let maxRow = i;
@@ -1319,7 +1215,6 @@
         y: (c.y / 1000) * srcH
       }));
 
-      // Estimate true physical width and height from opposite edge lengths
       const dist = (p1, p2) => Math.hypot(p2.x - p1.x, p2.y - p1.y);
       const topW = dist(srcPts[0], srcPts[1]);
       const botW = dist(srcPts[3], srcPts[2]);
@@ -1329,7 +1224,6 @@
       let outW = Math.max(120, Math.round(Math.max(topW, botW)));
       let outH = Math.max(120, Math.round(Math.max(leftH, rightH)));
 
-      // Cap output dimension at 1150px for crisp A4 print quality + fast mobile execution
       const MAX_PRINT_DIM = 1150;
       if (outW > outH && outW > MAX_PRINT_DIM) {
         outH = Math.round((outH * MAX_PRINT_DIM) / outW);
@@ -1362,7 +1256,6 @@
       ];
       const H = computeHomographyMatrix(srcPts, dstPts);
 
-      // Bilinear interpolation pixel warp
       for (let v = 0; v < outH; v++) {
         const h1v_h2 = H[1] * v + H[2];
         const h4v_h5 = H[4] * v + H[5];
@@ -1395,7 +1288,6 @@
             let b = sData[idx00 + 2] * w00 + sData[idx10 + 2] * w10 + sData[idx01 + 2] * w01 + sData[idx11 + 2] * w11;
 
             if (bwEnhanceEnabled) {
-              // High-contrast document whitening for crisp A4 printing
               const lum = 0.299 * r + 0.587 * g + 0.114 * b;
               const enhanced = Math.max(0, Math.min(255, (lum - 128) * 1.32 + 142));
               r = g = b = enhanced;
@@ -1468,7 +1360,6 @@
       itemsList.forEach((item, index) => {
         if (index > 0) doc.addPage('a4', 'portrait');
 
-        // Compact 1-line metadata header
         const cleanDate = (item.date || '').replace(/-/g, '_');
         const taxTag = item.taxDeductible ? '  [TAX DEDUCTIBLE]' : '';
         const headerLine = `${cleanDate}  •  ${item.merchant || 'Receipt'}  •  ${item.account || 'TERATAK'}  •  ${item.currency || 'MYR'} ${Number(item.amount || 0).toFixed(2)}${taxTag}`;
@@ -1505,7 +1396,6 @@
           doc.text('(No image attached to this receipt record)', margin, margin + 25);
         }
 
-        // Subtle footer
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
@@ -1564,7 +1454,7 @@
     }
 
     // =========================================================================
-    // GEMINI AI OCR + 4-CORNER DETECTION
+    // SERVER-SIDE GEMINI AI OCR + 4-CORNER DETECTION (VIA APPS SCRIPT)
     // =========================================================================
     function normalizeReceiptDate(rawDateStr) {
       const today = new Date().toISOString().split('T')[0];
@@ -1593,11 +1483,30 @@
       return today;
     }
 
-    async function runGeminiOCR(base64Data, mimeType) {
-      const activeKey = (geminiApiKey || el.geminiKeyInput.value || '').trim();
-      if (!activeKey) {
+    function createCompactOcrPayload(sourceImg, callback) {
+      const OCR_MAX = 1100;
+      let w = sourceImg.width;
+      let h = sourceImg.height;
+      if (w > h && w > OCR_MAX) {
+        h = Math.round((h * OCR_MAX) / w);
+        w = OCR_MAX;
+      } else if (h > OCR_MAX) {
+        w = Math.round((w * OCR_MAX) / h);
+        h = OCR_MAX;
+      }
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(sourceImg, 0, 0, w, h);
+      const compactUrl = c.toDataURL('image/jpeg', 0.78);
+      callback(compactUrl.split(',')[1], 'image/jpeg');
+    }
+
+    async function runServerGeminiOCR(base64Data, mimeType) {
+      const targetUrl = (webhookUrl || '').trim();
+      if (!targetUrl) {
         el.cropAiStatusPill.classList.add('hidden');
-        showToast('Enter your Gemini API key in Setup to enable AI auto-scan.', 'warning');
+        showToast('Connect Apps Script URL in Cloud Sync to enable AI auto-scan.', 'warning');
         return;
       }
 
@@ -1606,53 +1515,37 @@
       el.cropAiStatusPill.classList.remove('hidden');
       el.aiBadge.classList.add('hidden');
 
-      const prompt = `Analyze this receipt photo and extract structured fields plus the 4 corner coordinates of the physical receipt paper.
-Return ONLY a raw JSON object (no markdown fences) with these exact keys:
-{
-  "merchant": "Store or business name (string)",
-  "date": "Printed receipt date in YYYY-MM-DD format (convert DD/MM/YYYY or DD-MM-YY accurately; empty string if unreadable)",
-  "total": 0.00,
-  "currency": "3-letter currency code such as MYR, USD, SGD, EUR (default MYR if RM or unspecified)",
-  "category": "One of: Food & Dining, Groceries, Transport & Fuel, Shopping, Utilities & Bills, Health & Pharmacy, Office & Business, Other",
-  "notes": "Brief 3-6 word summary of items purchased",
-  "corners": [
-    {"x": 100, "y": 80},
-    {"x": 900, "y": 80},
-    {"x": 900, "y": 920},
-    {"x": 100, "y": 920}
-  ]
-}
-For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coordinates of the receipt paper on a 0 to 1000 normalized scale.`;
-
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(activeKey)}`;
-        const response = await fetch(url, {
+      const sendOcrRequest = async (b64, mime) => {
+        const response = await fetch(targetUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: mimeType, data: base64Data } }
-              ]
-            }],
-            generationConfig: {
-              temperature: 0.1,
-              responseMimeType: 'application/json'
-            }
+            action: 'ocr',
+            imageBase64: b64,
+            mimeType: mime
           })
         });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      };
 
-        if (!response.ok) {
-          const errBody = await response.json().catch(() => ({}));
-          throw new Error(errBody?.error?.message || `API Error ${response.status}`);
+      try {
+        let resJson;
+        if (rawSourceImage) {
+          resJson = await new Promise((resolve, reject) => {
+            createCompactOcrPayload(rawSourceImage, (compactB64, compactMime) => {
+              sendOcrRequest(compactB64, compactMime).then(resolve).catch(reject);
+            });
+          });
+        } else {
+          resJson = await sendOcrRequest(base64Data, mimeType);
         }
 
-        const result = await response.json();
-        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        const cleanedJson = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-        const parsed = JSON.parse(cleanedJson);
+        if (resJson.status !== 'success' || !resJson.ocr) {
+          throw new Error(resJson.message || 'Server AI OCR failed');
+        }
 
+        const parsed = resJson.ocr;
         if (parsed.merchant) el.merchantInput.value = parsed.merchant;
         const normalizedDate = normalizeReceiptDate(parsed.date);
         if (normalizedDate) el.dateInput.value = normalizedDate;
@@ -1670,7 +1563,6 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
         }
         if (parsed.notes) el.notesInput.value = parsed.notes;
 
-        // Apply AI-detected 4 corners if valid
         if (Array.isArray(parsed.corners) && parsed.corners.length === 4) {
           const validCorners = parsed.corners.map(pt => ({
             x: Math.max(0, Math.min(1000, Number(pt.x) || 0)),
@@ -1693,7 +1585,7 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
         updateFilenamePreview();
         showToast('AI extracted receipt details!', 'success');
       } catch (err) {
-        console.error('Gemini OCR error:', err);
+        console.error('Server Gemini OCR error:', err);
         el.cropAiStatusPill.classList.add('hidden');
         showToast(`AI OCR issue: ${err.message}`, 'warning');
       } finally {
@@ -1782,7 +1674,7 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
     }
 
     // =========================================================================
-    // SAVE & SYNC TO GOOGLE SHEETS + GOOGLE DRIVE (A4 PDF & OPTIONAL JPG)
+    // SAVE & SYNC TO GOOGLE SHEETS + GOOGLE DRIVE
     // =========================================================================
     async function handleFormSubmit(e) {
       e.preventDefault();
@@ -1872,10 +1764,9 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
           showToast('Saved locally. Cloud sync failed—click Retry icon anytime.', 'warning');
         }
       } else {
-        showToast('Receipt saved locally! Connect Google in Setup for Drive sync.', 'success');
+        showToast('Receipt saved locally! Connect Google in Cloud Sync.', 'success');
       }
 
-      // Reset form for next receipt
       el.merchantInput.value = '';
       el.amountInput.value = '';
       el.notesInput.value = '';
@@ -2012,14 +1903,12 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
 
       el.receiptList.innerHTML = filtered.map(r => `
         <div class="p-4 sm:px-5 hover:bg-slate-50/80 transition-colors flex items-center gap-3.5">
-          <!-- Thumbnail -->
           <button type="button" data-view-id="${r.id}" class="w-12 h-14 rounded-xl bg-slate-100 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center cursor-pointer group">
             ${r.thumbnail
               ? `<img src="${r.thumbnail}" alt="${escapeHtml(r.merchant)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">`
               : `<i data-lucide="file-text" class="w-5 h-5 text-slate-400"></i>`}
           </button>
 
-          <!-- Details -->
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <p class="font-bold text-slate-900 text-sm truncate">${escapeHtml(r.merchant)}</p>
@@ -2035,7 +1924,6 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
             ${r.notes ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.notes)}</p>` : ''}
           </div>
 
-          <!-- Amount & Actions -->
           <div class="text-right shrink-0 space-y-1.5">
             <p class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(r.currency)} ${Number(r.amount).toFixed(2)}</p>
             <div class="flex items-center justify-end gap-1">
@@ -2132,20 +2020,15 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
     }
 
     function updateConnectionUI() {
-      const hasKey = Boolean((geminiApiKey || '').trim());
       const hasSheet = Boolean((webhookUrl || '').trim());
 
-      if (hasKey && hasSheet) {
+      if (hasSheet) {
         el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        el.syncStatusText.textContent = 'AI & Google Ready';
+        el.syncStatusText.textContent = 'AI & Cloud Ready';
         el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-[0.98] cursor-pointer';
-      } else if (hasKey) {
-        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-indigo-500';
-        el.syncStatusText.textContent = 'AI Ready (Local)';
-        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition-all active:scale-[0.98] cursor-pointer';
       } else {
         el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        el.syncStatusText.textContent = 'Add API Key';
+        el.syncStatusText.textContent = 'Connect Cloud';
         el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all active:scale-[0.98] cursor-pointer';
       }
     }
@@ -2197,7 +2080,6 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
     // EVENT LISTENERS
     // =========================================================================
     function bindEvents() {
-      // Camera & File Upload
       el.triggerCameraBtn.addEventListener('click', openLiveCamera);
       el.triggerUploadBtn.addEventListener('click', () => el.fileUploadInput.click());
       el.fileUploadInput.addEventListener('change', (e) => {
@@ -2214,7 +2096,6 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
         openLiveCamera();
       });
 
-      // Preview Toolbar
       el.reopenCropBtn.addEventListener('click', openCropModal);
       el.toggleBwQuickBtn.addEventListener('click', () => {
         bwEnhanceEnabled = !bwEnhanceEnabled;
@@ -2223,17 +2104,15 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
       el.previewPdfBtn.addEventListener('click', downloadCurrentDraftA4Pdf);
       el.rescanBtn.addEventListener('click', () => {
         if (rawSourceDataUrl) {
-          runGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
+          runServerGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
         }
       });
       el.clearImageBtn.addEventListener('click', clearSelectedImage);
       el.demoReceiptBtn.addEventListener('click', loadSampleReceipt);
 
-      // Live Filename Preview Updates
       el.merchantInput.addEventListener('input', updateFilenamePreview);
       el.dateInput.addEventListener('change', updateFilenamePreview);
 
-      // 4-Node Crop Modal Dragging (Mouse + Touch)
       const handles = el.cropImageContainer.querySelectorAll('.crop-handle');
       handles.forEach((handle) => {
         const idx = parseInt(handle.getAttribute('data-node'), 10);
@@ -2258,7 +2137,6 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
       window.addEventListener('mouseup', () => { activeDragNodeIndex = -1; });
       window.addEventListener('touchend', () => { activeDragNodeIndex = -1; });
 
-      // Crop Modal Buttons
       el.closeCropModalBtn.addEventListener('click', closeCropModal);
       el.cropRotateBtn.addEventListener('click', rotateSourceImage90);
       el.cropAutoSnapBtn.addEventListener('click', () => {
@@ -2290,10 +2168,8 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
         closeCropModal();
       });
 
-      // Form Submission
       el.receiptForm.addEventListener('submit', handleFormSubmit);
 
-      // Accounts Modal
       el.openAccountsBtn.addEventListener('click', () => el.accountsModal.classList.remove('hidden'));
       el.inlineAddAccountBtn.addEventListener('click', () => el.accountsModal.classList.remove('hidden'));
       el.closeAccountsModal.addEventListener('click', () => el.accountsModal.classList.add('hidden'));
@@ -2303,18 +2179,12 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
         el.newAccountNameInput.value = '';
       });
 
-      // Setup & Settings Modal
       el.openSetupBtn.addEventListener('click', () => el.setupModal.classList.remove('hidden'));
       el.closeSetupModal.addEventListener('click', () => el.setupModal.classList.add('hidden'));
-      el.toggleGeminiKeyBtn.addEventListener('click', () => {
-        el.geminiKeyInput.type = el.geminiKeyInput.type === 'password' ? 'text' : 'password';
-      });
       el.saveSettingsBtn.addEventListener('click', () => {
-        geminiApiKey = el.geminiKeyInput.value.trim();
         webhookUrl = el.webhookUrlInput.value.trim();
         driveUploadFormat = el.driveFormatSelect.value;
 
-        localStorage.setItem(STORAGE_KEY_GEMINI_KEY, geminiApiKey);
         localStorage.setItem(STORAGE_KEY_WEBHOOK, webhookUrl);
         localStorage.setItem(STORAGE_KEY_DRIVE_FORMAT, driveUploadFormat);
 
@@ -2346,12 +2216,7 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
           showToast(`Connection failed: ${err.message}`, 'error');
         }
       });
-      el.copyScriptBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(el.gasCodeBlock.textContent);
-        showToast('V2 Apps Script copied to clipboard!', 'success');
-      });
 
-      // Ledger Filters & Exports
       el.searchInput.addEventListener('input', renderReceipts);
       el.filterAccount.addEventListener('change', renderReceipts);
       el.filterCategory.addEventListener('change', renderReceipts);
@@ -2362,11 +2227,9 @@ For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coor
       el.bulkPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(receipts, 'TERATAK'));
       el.exportFilteredPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(getFilteredReceipts(), 'TERATAK_Filtered'));
 
-      // Viewer Modal
       el.closeViewerModal.addEventListener('click', () => el.viewerModal.classList.add('hidden'));
       el.viewerDownloadPdfBtn.addEventListener('click', () => downloadSingleRecordA4Pdf(activeViewerRecord));
 
-      // Delete Modal
       el.cancelDeleteBtn.addEventListener('click', () => {
         pendingDeleteId = null;
         el.deleteModal.classList.add('hidden');
