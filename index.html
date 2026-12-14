@@ -60,44 +60,44 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-       <div class="h-10 px-2 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-xs shrink-0">
-          <img src="kam_logo.jpg" alt="KAM Logo" class="h-7 w-auto object-contain">
-        </div>      
-        <div class="truncate">
+ <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand: Full Uncropped KAM Logo + Wording Beside It -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="kam_logo.jpg" alt="KAM Logo" class="h-11 sm:h-12 w-auto max-w-[130px] sm:max-w-[160px] object-contain shrink-0">
+        <div class="min-w-0 border-l border-slate-200 pl-3">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">SnapLedger • TERATAK</h1>
-            <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700">V2</span>
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">SnapLedger • TERATAK</h1>
+            <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700 shrink-0">V2</span>
           </div>
-          <p class="text-[11px] text-slate-500 font-medium hidden sm:block leading-tight">4-Point Perspective Flatten • A4 PDF Print • Sheets &amp; Drive Sync</p>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block leading-tight mt-0.5">4-Point Perspective Flatten • A4 PDF Print • Sheets &amp; Drive Sync</p>
           <p class="text-[10px] text-slate-400 font-medium tracking-wide leading-tight mt-0.5">
-            Developed by <span class="font-semibold text-slate-500">K.A.M</span> 2026
+            Developed by <span class="font-semibold text-slate-600">K.A.M</span> 2026
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button id="openAccountsBtn" type="button" title="Manage Companies & Accounts" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition-all active:scale-[0.98] cursor-pointer">
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="openAccountsBtn" type="button" title="Manage Companies & Accounts" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition-all active:scale-[0.98] cursor-pointer">
           <i data-lucide="building-2" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Companies</span>
+          <span class="hidden md:inline">Companies</span>
         </button>
 
-        <button id="openSetupBtn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all active:scale-[0.98] cursor-pointer">
+        <button id="openSetupBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all active:scale-[0.98] cursor-pointer">
           <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="syncStatusText" class="hidden sm:inline">Cloud Sync</span>
-          <span class="sm:hidden">Sync</span>
+          <span id="syncStatusText" class="hidden md:inline">Cloud Sync</span>
+          <span class="md:hidden">Sync</span>
           <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
-        <button id="exportCsvBtn" type="button" title="Export CSV" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all active:scale-[0.98] cursor-pointer">
+        <button id="exportCsvBtn" type="button" title="Export CSV" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all active:scale-[0.98] cursor-pointer">
           <i data-lucide="download" class="w-4 h-4"></i>
-          <span class="hidden md:inline">CSV</span>
+          <span class="hidden lg:inline">CSV</span>
         </button>
       </div>
     </div>
