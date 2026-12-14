@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SnapLedger V2 — AI Receipt Tracker & A4 Print Scanner</title>
+  <title>SnapLedger • TERATAK — AI Receipt Tracker & A4 Print Scanner</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
@@ -69,7 +69,7 @@
         </div>
         <div class="truncate">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">SnapLedger</h1>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">SnapLedger • TERATAK</h1>
             <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700">V2</span>
           </div>
           <p class="text-[11px] text-slate-500 font-medium hidden sm:block">4-Point Perspective Flatten • A4 PDF Print • Sheets & Drive Sync</p>
@@ -190,7 +190,7 @@
           <!-- Live Standardized Filename Preview -->
           <div id="filenamePreviewBox" class="hidden px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-center gap-2">
             <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-            <span class="truncate font-mono" id="filenamePreviewText">2026_12_13 - Receipt_Personal.pdf</span>
+            <span class="truncate font-mono" id="filenamePreviewText">2026_12_14 - Receipt_TERATAK.pdf</span>
           </div>
         </div>
 
@@ -516,7 +516,7 @@
             <i data-lucide="settings-2" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base">AI OCR & Google Cloud Setup</h3>
+            <h3 class="font-bold text-slate-900 text-base">AI OCR & Google Cloud Setup (TERATAK)</h3>
             <p class="text-xs text-slate-500">Configure Gemini API key, Drive PDF/JPG format & Sheets sync</p>
           </div>
         </div>
@@ -557,10 +557,10 @@
               <option value="pdf_and_jpg">Both A4 PDF (.pdf) & Flattened JPG (.jpg)</option>
             </select>
           </div>
-          <p class="text-xs text-indigo-700">Files save as: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">YYYY_MM_DD - Merchant (5 words)_Company.pdf</code></p>
+          <p class="text-xs text-indigo-700">Files save to <strong>SnapLedger Receipts-TERATAK</strong> as: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">YYYY_MM_DD - Merchant (5 words)_TERATAK.pdf</code></p>
 
           <label for="webhookUrlInput" class="block text-xs font-bold uppercase tracking-wider text-indigo-900 pt-1">
-            3. Google Apps Script Web App URL
+            3. Google Apps Script Web App URL (SnapLedger-TERATAK)
           </label>
           <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -579,13 +579,13 @@
         <!-- V2 Google Apps Script Code -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Updated V2 Google Apps Script (Code.gs)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">TERATAK V2 Google Apps Script (Code.gs)</span>
             <button id="copyScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               Copy V2 Script
             </button>
           </div>
-          <p class="text-xs text-slate-500">Update your Apps Script with this V2 code and deploy a <strong>New version</strong> so Drive files save with your exact <code class="bg-slate-100 px-1 rounded">YYYY_MM_DD - Merchant_Company</code> filename and A4 PDF support.</p>
+          <p class="text-xs text-slate-500">Paste into <strong>SnapLedger Receipt Teratak</strong> (Extensions → Apps Script) and deploy as a Web App so Drive files save into <code class="bg-slate-100 px-1 rounded">SnapLedger Receipts-TERATAK</code>.</p>
           <pre id="gasCodeBlock" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] sm:text-xs font-mono overflow-x-auto leading-relaxed select-all">function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
@@ -593,15 +593,15 @@
     if (data.action === 'test') {
       return ContentService.createTextOutput(JSON.stringify({
         status: 'success',
-        message: 'Connected to Google Sheets & Drive (V2)!'
+        message: 'Connected to SnapLedger-TERATAK & Drive (V2)!'
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
-    var folderName = 'SnapLedger Receipts';
+    var folderName = 'SnapLedger Receipts-TERATAK';
     var folders = DriveApp.getFoldersByName(folderName);
     var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
 
-    var baseName = data.baseFileName || ((data.date || 'NoDate').replace(/-/g, '_') + ' - ' + (data.merchant || 'Receipt') + '_' + (data.account || 'Personal'));
+    var baseName = data.baseFileName || ((data.date || 'NoDate').replace(/-/g, '_') + ' - ' + (data.merchant || 'Receipt') + '_' + (data.account || 'TERATAK'));
     var primaryFileUrl = '';
 
     // Save A4 PDF if provided
@@ -631,7 +631,7 @@
     sheet.appendRow([
       new Date(),
       data.date || '',
-      data.account || 'Personal',
+      data.account || 'TERATAK',
       data.merchant || '',
       Number(data.amount) || 0,
       data.currency || 'MYR',
@@ -677,7 +677,7 @@
 
       <div class="p-5 space-y-4 overflow-y-auto">
         <form id="addAccountForm" class="flex gap-2">
-          <input type="text" id="newAccountNameInput" required maxlength="45" placeholder="e.g., ABC Sdn Bhd, Personal, Client X" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+          <input type="text" id="newAccountNameInput" required maxlength="45" placeholder="e.g., TERATAK, Personal, Client X" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
           <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0 cursor-pointer">
             Register
           </button>
@@ -747,18 +747,18 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
-    // V1-COMPATIBLE STORAGE KEYS (100% DATA RETENTION) + V2 PREFERENCE KEY
+    // ISOLATED TERATAK STORAGE KEYS (Keeps Teratak data separate from main app)
     // =========================================================================
-    const STORAGE_KEY_RECEIPTS = 'snapledger_receipts_v1';
-    const STORAGE_KEY_WEBHOOK = 'snapledger_gas_webhook_v1';
-    const STORAGE_KEY_ACCOUNTS = 'snapledger_accounts_v1';
+    const STORAGE_KEY_RECEIPTS = 'snapledger_teratak_receipts_v1';
+    const STORAGE_KEY_WEBHOOK = 'snapledger_teratak_webhook_v1';
+    const STORAGE_KEY_ACCOUNTS = 'snapledger_teratak_accounts_v1';
     const STORAGE_KEY_GEMINI_KEY = 'snapledger_gemini_key_v1';
-    const STORAGE_KEY_DRIVE_FORMAT = 'snapledger_drive_format_v2';
+    const STORAGE_KEY_DRIVE_FORMAT = 'snapledger_teratak_drive_format_v1';
     const DEFAULT_GEMINI_API_KEY = "";
 
     let receipts = [];
     let accounts = [];
-    let selectedAccount = 'Personal';
+    let selectedAccount = 'TERATAK';
     let webhookUrl = '';
     let geminiApiKey = '';
     let driveUploadFormat = 'pdf_only';
@@ -935,9 +935,9 @@
         const savedReceipts = localStorage.getItem(STORAGE_KEY_RECEIPTS);
         receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
         const savedAccounts = localStorage.getItem(STORAGE_KEY_ACCOUNTS);
-        accounts = savedAccounts ? JSON.parse(savedAccounts) : ['Personal', 'Company / Business'];
+        accounts = savedAccounts ? JSON.parse(savedAccounts) : ['TERATAK', 'Personal'];
         if (!Array.isArray(accounts) || accounts.length === 0) {
-          accounts = ['Personal', 'Company / Business'];
+          accounts = ['TERATAK', 'Personal'];
         }
         selectedAccount = accounts[0];
         webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
@@ -950,7 +950,7 @@
       } catch (err) {
         console.error('Failed to load local storage:', err);
         receipts = [];
-        accounts = ['Personal', 'Company / Business'];
+        accounts = ['TERATAK', 'Personal'];
         selectedAccount = accounts[0];
       }
     }
@@ -1000,11 +1000,11 @@
         .join(' ');
       const safeMerchant = words.replace(/[\\/:*?"<>|]/g, '').trim() || 'Receipt';
 
-      const safeAccount = (accountStr || 'Personal')
+      const safeAccount = (accountStr || 'TERATAK')
         .trim()
         .replace(/\//g, '-')
         .replace(/[\\:*?"<>|]/g, '')
-        .trim() || 'Personal';
+        .trim() || 'TERATAK';
 
       return `${cleanDate} - ${safeMerchant}_${safeAccount}`;
     }
@@ -1116,13 +1116,12 @@
       canvas.width = width;
       canvas.height = height;
       canvas.getContext('2d').drawImage(video, 0, 0, width, height);
-
-      const capturedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
       stopLiveCamera();
-      ingestNewSourceImage(capturedDataUrl);
+      ingestNewSourceImage(dataUrl);
     }
 
-    function processImageFile(file) {
+    function handleImageUpload(file) {
       if (!file || !file.type.startsWith('image/')) {
         showToast('Please select a valid image file.', 'error');
         return;
@@ -1141,70 +1140,73 @@
             width = Math.round((width * MAX_DIM) / height);
             height = MAX_DIM;
           }
-
           const canvas = document.createElement('canvas');
           canvas.width = width;
           canvas.height = height;
           canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-
-          const normalizedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-          ingestNewSourceImage(normalizedDataUrl);
+          ingestNewSourceImage(canvas.toDataURL('image/jpeg', 0.92));
         };
-        img.onerror = () => showToast('Could not read the selected image.', 'error');
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function ingestNewSourceImage(sourceDataUrl) {
-      rawSourceDataUrl = sourceDataUrl;
+    function ingestNewSourceImage(dataUrl) {
+      rawSourceDataUrl = dataUrl;
       aiSuggestedCorners = null;
       userAdjustedCorners = false;
       cropCorners = [
-        { x: 80, y: 60 },
-        { x: 920, y: 60 },
-        { x: 920, y: 940 },
-        { x: 80, y: 940 }
+        { x: 70, y: 50 },
+        { x: 930, y: 50 },
+        { x: 930, y: 950 },
+        { x: 70, y: 950 }
       ];
 
       const img = new Image();
       img.onload = () => {
         rawSourceImage = img;
-        // 1. Auto-open 4-Node Trapezium Crop Modal immediately
+        // 1. Immediately flatten default frame so preview is ready even if user closes modal
+        applyPerspectiveFlatten(false);
+        // 2. Auto-open the 4-node trapezium crop modal right away
         openCropModal();
-        // 2. Run Gemini AI OCR + Corner Detection in parallel in the background
-        runGeminiOCR(rawSourceDataUrl);
+        // 3. Run Gemini OCR + 4-corner detection simultaneously in the background
+        runGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
       };
-      img.src = sourceDataUrl;
+      img.src = dataUrl;
     }
 
     // =========================================================================
-    // 4-NODE TRAPEZIUM CROP & PERSPECTIVE HOMOGRAPHY FLATTENER
+    // 4-NODE TRAPEZIUM CROP MODAL & INTERACTION
     // =========================================================================
     function openCropModal() {
       if (!rawSourceDataUrl) return;
       el.cropSourceImg.src = rawSourceDataUrl;
       el.cropModalBwLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
       el.cropModal.classList.remove('hidden');
-      requestAnimationFrame(() => updateCropOverlayUI());
+      renderCropOverlay();
     }
 
     function closeCropModal() {
       el.cropModal.classList.add('hidden');
+      activeDragNodeIndex = -1;
     }
 
-    function updateCropOverlayUI() {
+    function renderCropOverlay() {
       const pts = cropCorners.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
       el.cropMaskPolygon.setAttribute('points', pts);
       el.cropPolygonBorder.setAttribute('points', pts);
 
+      // Update perspective third-grid lines inside the trapezium
       const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-      const [tl, tr, br, bl] = cropCorners;
+      const l1 = lerp(cropCorners[0], cropCorners[3], 1 / 3);
+      const r1 = lerp(cropCorners[1], cropCorners[2], 1 / 3);
+      const l2 = lerp(cropCorners[0], cropCorners[3], 2 / 3);
+      const r2 = lerp(cropCorners[1], cropCorners[2], 2 / 3);
 
-      const l1 = lerp(tl, bl, 1 / 3), r1 = lerp(tr, br, 1 / 3);
-      const l2 = lerp(tl, bl, 2 / 3), r2 = lerp(tr, br, 2 / 3);
-      const t1 = lerp(tl, tr, 1 / 3), b1 = lerp(bl, br, 1 / 3);
-      const t2 = lerp(tl, tr, 2 / 3), b2 = lerp(bl, br, 2 / 3);
+      const t1 = lerp(cropCorners[0], cropCorners[1], 1 / 3);
+      const b1 = lerp(cropCorners[3], cropCorners[2], 1 / 3);
+      const t2 = lerp(cropCorners[0], cropCorners[1], 2 / 3);
+      const b2 = lerp(cropCorners[3], cropCorners[2], 2 / 3);
 
       el.gridH1.setAttribute('x1', l1.x); el.gridH1.setAttribute('y1', l1.y);
       el.gridH1.setAttribute('x2', r1.x); el.gridH1.setAttribute('y2', r1.y);
@@ -1216,6 +1218,7 @@
       el.gridV2.setAttribute('x1', t2.x); el.gridV2.setAttribute('y1', t2.y);
       el.gridV2.setAttribute('x2', b2.x); el.gridV2.setAttribute('y2', b2.y);
 
+      // Position the 4 corner drag handles
       const handles = el.cropImageContainer.querySelectorAll('.crop-handle');
       handles.forEach((handle, idx) => {
         handle.style.left = `${cropCorners[idx].x / 10}%`;
@@ -1223,7 +1226,18 @@
       });
     }
 
-    function rotateRawSource90() {
+    function updateDraggedCorner(clientX, clientY) {
+      if (activeDragNodeIndex < 0) return;
+      const rect = el.cropImageContainer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(0, Math.min(1000, ((clientX - rect.left) / rect.width) * 1000));
+      const ny = Math.max(0, Math.min(1000, ((clientY - rect.top) / rect.height) * 1000));
+      cropCorners[activeDragNodeIndex] = { x: nx, y: ny };
+      userAdjustedCorners = true;
+      renderCropOverlay();
+    }
+
+    function rotateSourceImage90() {
       if (!rawSourceImage) return;
       const canvas = document.createElement('canvas');
       canvas.width = rawSourceImage.height;
@@ -1233,35 +1247,44 @@
       ctx.rotate(Math.PI / 2);
       ctx.drawImage(rawSourceImage, -rawSourceImage.width / 2, -rawSourceImage.height / 2);
 
-      rawSourceDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-      const rotatedImg = new Image();
-      rotatedImg.onload = () => {
-        rawSourceImage = rotatedImg;
-        const rotated = cropCorners.map(pt => ({ x: 1000 - pt.y, y: pt.x }));
-        cropCorners = [rotated[3], rotated[0], rotated[1], rotated[2]];
-        if (aiSuggestedCorners) {
-          const rotAi = aiSuggestedCorners.map(pt => ({ x: 1000 - pt.y, y: pt.x }));
-          aiSuggestedCorners = [rotAi[3], rotAi[0], rotAi[1], rotAi[2]];
-        }
+      // Rotate 4 corner coordinates 90 degrees clockwise in 0..1000 space
+      const rotatedCorners = cropCorners.map(pt => ({
+        x: 1000 - pt.y,
+        y: pt.x
+      }));
+      // Re-index so [0]=TL, [1]=TR, [2]=BR, [3]=BL
+      cropCorners = [rotatedCorners[3], rotatedCorners[0], rotatedCorners[1], rotatedCorners[2]];
+      aiSuggestedCorners = null;
+
+      rawSourceDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const nextImg = new Image();
+      nextImg.onload = () => {
+        rawSourceImage = nextImg;
         el.cropSourceImg.src = rawSourceDataUrl;
-        updateCropOverlayUI();
+        renderCropOverlay();
       };
-      rotatedImg.src = rawSourceDataUrl;
+      nextImg.src = rawSourceDataUrl;
     }
 
-    // Solve 8x8 linear system for 3x3 Homography matrix mapping destination (u,v) -> source (x,y)
-    function computeHomography(dstPts, srcPts) {
+    // =========================================================================
+    // PERSPECTIVE HOMOGRAPHY FLATTENER (TRAPEZIUM -> FLAT RECTANGULAR RECEIPT)
+    // =========================================================================
+    function computeHomographyMatrix(srcPts, dstPts) {
+      // Solves 8x8 system mapping dstPts (u,v) -> srcPts (x,y)
       const A = [];
-      const b = [];
+      const B = [];
       for (let i = 0; i < 4; i++) {
-        const u = dstPts[i].x, v = dstPts[i].y;
-        const x = srcPts[i].x, y = srcPts[i].y;
-        A.push([u, v, 1, 0, 0, 0, -x * u, -x * v]);
-        b.push(x);
-        A.push([0, 0, 0, u, v, 1, -y * u, -y * v]);
-        b.push(y);
+        const u = dstPts[i].x;
+        const v = dstPts[i].y;
+        const x = srcPts[i].x;
+        const y = srcPts[i].y;
+        A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]);
+        B.push(x);
+        A.push([0, 0, 0, u, v, 1, -u * y, -v * y]);
+        B.push(y);
       }
 
+      // Gaussian elimination with partial pivoting
       const n = 8;
       for (let i = 0; i < n; i++) {
         let maxRow = i;
@@ -1269,51 +1292,51 @@
           if (Math.abs(A[k][i]) > Math.abs(A[maxRow][i])) maxRow = k;
         }
         [A[i], A[maxRow]] = [A[maxRow], A[i]];
-        [b[i], b[maxRow]] = [b[maxRow], b[i]];
+        [B[i], B[maxRow]] = [B[maxRow], B[i]];
 
-        const pivot = A[i][i] || 1e-12;
+        const pivot = A[i][i] || 1e-10;
         for (let j = i; j < n; j++) A[i][j] /= pivot;
-        b[i] /= pivot;
+        B[i] /= pivot;
 
         for (let k = 0; k < n; k++) {
-          if (k === i) continue;
-          const factor = A[k][i];
-          for (let j = i; j < n; j++) A[k][j] -= factor * A[i][j];
-          b[k] -= factor * b[i];
+          if (k !== i) {
+            const factor = A[k][i];
+            for (let j = i; j < n; j++) A[k][j] -= factor * A[i][j];
+            B[k] -= factor * B[i];
+          }
         }
       }
-      return [b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], 1];
+      return [B[0], B[1], B[2], B[3], B[4], B[5], B[6], B[7], 1];
     }
 
-    function applyPerspectiveFlatten(closeAfter = true) {
+    function applyPerspectiveFlatten(showNotification = true) {
       if (!rawSourceImage) return;
 
       const srcW = rawSourceImage.width;
       const srcH = rawSourceImage.height;
-
       const srcPts = cropCorners.map(c => ({
         x: (c.x / 1000) * srcW,
         y: (c.y / 1000) * srcH
       }));
 
-      // Estimate true flat aspect ratio from opposite edge lengths of the trapezium
+      // Estimate true physical width and height from opposite edge lengths
       const dist = (p1, p2) => Math.hypot(p2.x - p1.x, p2.y - p1.y);
       const topW = dist(srcPts[0], srcPts[1]);
       const botW = dist(srcPts[3], srcPts[2]);
       const leftH = dist(srcPts[0], srcPts[3]);
       const rightH = dist(srcPts[1], srcPts[2]);
 
-      let targetW = Math.round(Math.max(topW, botW));
-      let targetH = Math.round(Math.max(leftH, rightH));
-      targetW = Math.max(120, targetW);
-      targetH = Math.max(120, targetH);
+      let outW = Math.max(120, Math.round(Math.max(topW, botW)));
+      let outH = Math.max(120, Math.round(Math.max(leftH, rightH)));
 
-      // Cap at print-optimal 1150px max dimension so mobile warping executes rapidly
-      const MAX_FLAT_DIM = 1150;
-      if (targetW > MAX_FLAT_DIM || targetH > MAX_FLAT_DIM) {
-        const scale = MAX_FLAT_DIM / Math.max(targetW, targetH);
-        targetW = Math.round(targetW * scale);
-        targetH = Math.round(targetH * scale);
+      // Cap output dimension at 1150px for crisp A4 print quality + fast mobile execution
+      const MAX_PRINT_DIM = 1150;
+      if (outW > outH && outW > MAX_PRINT_DIM) {
+        outH = Math.round((outH * MAX_PRINT_DIM) / outW);
+        outW = MAX_PRINT_DIM;
+      } else if (outH > MAX_PRINT_DIM) {
+        outW = Math.round((outW * MAX_PRINT_DIM) / outH);
+        outH = MAX_PRINT_DIM;
       }
 
       const srcCanvas = document.createElement('canvas');
@@ -1321,40 +1344,38 @@
       srcCanvas.height = srcH;
       const srcCtx = srcCanvas.getContext('2d');
       srcCtx.drawImage(rawSourceImage, 0, 0);
-      const srcData = srcCtx.getImageData(0, 0, srcW, srcH).data;
+      const srcImgData = srcCtx.getImageData(0, 0, srcW, srcH);
+      const sData = srcImgData.data;
 
       const dstCanvas = document.createElement('canvas');
-      dstCanvas.width = targetW;
-      dstCanvas.height = targetH;
+      dstCanvas.width = outW;
+      dstCanvas.height = outH;
       const dstCtx = dstCanvas.getContext('2d');
-      const dstImgData = dstCtx.createImageData(targetW, targetH);
-      const dstData = dstImgData.data;
+      const dstImgData = dstCtx.createImageData(outW, outH);
+      const dData = dstImgData.data;
 
       const dstPts = [
         { x: 0, y: 0 },
-        { x: targetW - 1, y: 0 },
-        { x: targetW - 1, y: targetH - 1 },
-        { x: 0, y: targetH - 1 }
+        { x: outW - 1, y: 0 },
+        { x: outW - 1, y: outH - 1 },
+        { x: 0, y: outH - 1 }
       ];
+      const H = computeHomographyMatrix(srcPts, dstPts);
 
-      const H = computeHomography(dstPts, srcPts);
-      const [h0, h1, h2, h3, h4, h5, h6, h7] = H;
+      // Bilinear interpolation pixel warp
+      for (let v = 0; v < outH; v++) {
+        const h1v_h2 = H[1] * v + H[2];
+        const h4v_h5 = H[4] * v + H[5];
+        const h7v_1 = H[7] * v + 1;
 
-      // Bilinear inverse-mapping warp
-      for (let v = 0; v < targetH; v++) {
-        const rowOffset = v * targetW * 4;
-        const h1v_h2 = h1 * v + h2;
-        const h4v_h5 = h4 * v + h5;
-        const h7v_1 = h7 * v + 1;
+        for (let u = 0; u < outW; u++) {
+          const w = H[6] * u + h7v_1;
+          const sx = (H[0] * u + h1v_h2) / w;
+          const sy = (H[3] * u + h4v_h5) / w;
 
-        for (let u = 0; u < targetW; u++) {
-          const w = h6 * u + h7v_1;
-          const sx = (h0 * u + h1v_h2) / w;
-          const sy = (h3 * u + h4v_h5) / w;
-
-          const x0 = sx | 0;
-          const y0 = sy | 0;
-          const dstIdx = rowOffset + u * 4;
+          const x0 = Math.floor(sx);
+          const y0 = Math.floor(sy);
+          const dstIdx = (v * outW + u) * 4;
 
           if (x0 >= 0 && x0 < srcW - 1 && y0 >= 0 && y0 < srcH - 1) {
             const dx = sx - x0;
@@ -1364,760 +1385,612 @@
             const w01 = (1 - dx) * dy;
             const w11 = dx * dy;
 
-            const i00 = (y0 * srcW + x0) * 4;
-            const i10 = i00 + 4;
-            const i01 = i00 + srcW * 4;
-            const i11 = i01 + 4;
+            const idx00 = (y0 * srcW + x0) * 4;
+            const idx10 = idx00 + 4;
+            const idx01 = idx00 + srcW * 4;
+            const idx11 = idx01 + 4;
 
-            dstData[dstIdx]     = srcData[i00] * w00 + srcData[i10] * w10 + srcData[i01] * w01 + srcData[i11] * w11;
-            dstData[dstIdx + 1] = srcData[i00 + 1] * w00 + srcData[i10 + 1] * w10 + srcData[i01 + 1] * w01 + srcData[i11 + 1] * w11;
-            dstData[dstIdx + 2] = srcData[i00 + 2] * w00 + srcData[i10 + 2] * w10 + srcData[i01 + 2] * w01 + srcData[i11 + 2] * w11;
-            dstData[dstIdx + 3] = 255;
+            let r = sData[idx00] * w00 + sData[idx10] * w10 + sData[idx01] * w01 + sData[idx11] * w11;
+            let g = sData[idx00 + 1] * w00 + sData[idx10 + 1] * w10 + sData[idx01 + 1] * w01 + sData[idx11 + 1] * w11;
+            let b = sData[idx00 + 2] * w00 + sData[idx10 + 2] * w10 + sData[idx01 + 2] * w01 + sData[idx11 + 2] * w11;
+
+            if (bwEnhanceEnabled) {
+              // High-contrast document whitening for crisp A4 printing
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              const enhanced = Math.max(0, Math.min(255, (lum - 128) * 1.32 + 142));
+              r = g = b = enhanced;
+            }
+
+            dData[dstIdx] = r;
+            dData[dstIdx + 1] = g;
+            dData[dstIdx + 2] = b;
+            dData[dstIdx + 3] = 255;
           } else {
-            const cx = Math.min(srcW - 1, Math.max(0, Math.round(sx)));
-            const cy = Math.min(srcH - 1, Math.max(0, Math.round(sy)));
-            const sIdx = (cy * srcW + cx) * 4;
-            dstData[dstIdx]     = srcData[sIdx];
-            dstData[dstIdx + 1] = srcData[sIdx + 1];
-            dstData[dstIdx + 2] = srcData[sIdx + 2];
-            dstData[dstIdx + 3] = 255;
+            dData[dstIdx] = 255;
+            dData[dstIdx + 1] = 255;
+            dData[dstIdx + 2] = 255;
+            dData[dstIdx + 3] = 255;
           }
         }
       }
 
       dstCtx.putImageData(dstImgData, 0, 0);
-
-      // Print-Ready High-Contrast Grayscale Pass
-      const finalCanvas = document.createElement('canvas');
-      finalCanvas.width = targetW;
-      finalCanvas.height = targetH;
-      const finalCtx = finalCanvas.getContext('2d');
-      if (bwEnhanceEnabled) {
-        finalCtx.filter = 'grayscale(100%) contrast(120%) brightness(104%)';
-      }
-      finalCtx.drawImage(dstCanvas, 0, 0);
-
-      const flattenedDataUrl = finalCanvas.toDataURL('image/jpeg', 0.84);
-      setFlattenedPreview(flattenedDataUrl);
-
-      if (closeAfter) {
-        closeCropModal();
-        showToast('Receipt flattened & ready for A4 printing!', 'success');
-      }
-    }
-
-    function setFlattenedPreview(dataUrl) {
-      currentImageDataUrl = dataUrl;
+      currentImageDataUrl = dstCanvas.toDataURL('image/jpeg', 0.85);
+      currentImageBase64 = currentImageDataUrl.split(',')[1];
       currentImageMime = 'image/jpeg';
-      currentImageBase64 = dataUrl.split(',')[1];
-      el.receiptPreviewImg.src = dataUrl;
-      el.bwQuickLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
+
+      el.receiptPreviewImg.src = currentImageDataUrl;
       el.uploadPrompt.classList.add('hidden');
       el.imagePreviewWrapper.classList.remove('hidden');
+      el.bwQuickLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
+      el.cropModalBwLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
       updateFilenamePreview();
+
+      if (showNotification) {
+        showToast('Receipt flattened & sized for A4 print!', 'success');
+      }
     }
 
-    function clearActiveImage() {
+    function clearSelectedImage() {
       rawSourceDataUrl = null;
       rawSourceImage = null;
       currentImageDataUrl = null;
       currentImageBase64 = null;
       aiSuggestedCorners = null;
+      userAdjustedCorners = false;
       el.receiptPreviewImg.src = '';
+      el.imagePreviewWrapper.classList.add('hidden');
+      el.uploadPrompt.classList.remove('hidden');
+      el.aiBadge.classList.add('hidden');
+      el.filenamePreviewBox.classList.add('hidden');
       el.fileUploadInput.value = '';
       el.cameraCaptureInput.value = '';
-      el.uploadPrompt.classList.remove('hidden');
-      el.imagePreviewWrapper.classList.add('hidden');
-      el.filenamePreviewBox.classList.add('hidden');
-      el.aiBadge.classList.add('hidden');
-    }
-
-    function generateSampleReceipt() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 560;
-      canvas.height = 760;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.save();
-      ctx.translate(280, 380);
-      ctx.rotate(-0.04);
-      ctx.fillStyle = '#fdfcf7';
-      ctx.fillRect(-220, -320, 440, 640);
-
-      ctx.fillStyle = '#1e293b';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 26px monospace';
-      ctx.fillText('KOPI & ROAST CAFE SDN BHD', 0, -260);
-      ctx.font = '14px monospace';
-      ctx.fillStyle = '#475569';
-      ctx.fillText('No. 42 Jalan Teluk Sisek, Kuantan', 0, -234);
-      ctx.fillText('--------------------------------------', 0, -206);
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#1e293b';
-      ctx.font = '15px monospace';
-      ctx.fillText('DATE: 13/12/2026  TIME: 14:20', -190, -176);
-      ctx.fillText('RECEIPT #: KR-2026-1208', -190, -150);
-      ctx.fillText('--------------------------------------', -190, -124);
-
-      const items = [
-        ['1x Iced Caramel Latte', '14.50'],
-        ['1x Butter Croissant', '9.90'],
-        ['1x Chicken Pesto Sandwich', '18.50'],
-        ['1x Mineral Water', '3.50']
-      ];
-      let y = -86;
-      items.forEach(([name, price]) => {
-        ctx.textAlign = 'left';
-        ctx.fillText(name, -190, y);
-        ctx.textAlign = 'right';
-        ctx.fillText(price, 190, y);
-        y += 34;
-      });
-
-      ctx.textAlign = 'left';
-      ctx.fillText('--------------------------------------', -190, y + 6);
-      y += 42;
-      ctx.font = 'bold 22px monospace';
-      ctx.fillText('TOTAL (MYR)', -190, y);
-      ctx.textAlign = 'right';
-      ctx.fillText('49.18', 190, y);
-      ctx.restore();
-
-      ingestNewSourceImage(canvas.toDataURL('image/jpeg', 0.92));
     }
 
     // =========================================================================
-    // A4 PRINT-READY PDF GENERATION (1 RECEIPT PER A4 PAGE + SMALL CAPTION)
+    // PRINT-READY A4 PDF GENERATOR (1 RECEIPT PER A4 PORTRAIT PAGE)
     // =========================================================================
-    function loadImageElement(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = src;
-      });
-    }
-
-    async function buildA4PdfDocument(records) {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        throw new Error('PDF library still loading. Please try again in a moment.');
-      }
+    function generateA4PdfDocument(itemsList) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
-        format: 'a4',
-        compress: true
+        format: 'a4'
       });
 
       const pageW = 210;
       const pageH = 297;
-      const marginX = 14;
-      const marginTop = 14;
-      const captionSpace = 14;
-      const maxImgW = pageW - marginX * 2;
-      const maxImgH = pageH - marginTop - captionSpace - 10;
+      const margin = 14;
+      const headerHeight = 12;
+      const maxImgW = pageW - margin * 2;
+      const maxImgH = pageH - margin * 2 - headerHeight;
 
-      for (let i = 0; i < records.length; i++) {
-        if (i > 0) doc.addPage('a4', 'portrait');
-        const r = records[i];
+      itemsList.forEach((item, index) => {
+        if (index > 0) doc.addPage('a4', 'portrait');
 
-        const caption = `${(r.date || '').replace(/-/g, '_')}  •  ${r.merchant || 'Receipt'}  •  ${r.account || 'Personal'}  •  ${r.currency || 'MYR'} ${Number(r.amount || 0).toFixed(2)}${r.taxDeductible ? '  [TAX]' : ''}`;
+        // Compact 1-line metadata header
+        const cleanDate = (item.date || '').replace(/-/g, '_');
+        const taxTag = item.taxDeductible ? '  [TAX DEDUCTIBLE]' : '';
+        const headerLine = `${cleanDate}  •  ${item.merchant || 'Receipt'}  •  ${item.account || 'TERATAK'}  •  ${item.currency || 'MYR'} ${Number(item.amount || 0).toFixed(2)}${taxTag}`;
+
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
-        doc.setTextColor(51, 65, 85);
-        doc.text(caption.slice(0, 105), pageW / 2, marginTop, { align: 'center' });
+        doc.setTextColor(30, 41, 59);
+        doc.text(headerLine.slice(0, 95), margin, margin + 4);
 
         doc.setDrawColor(203, 213, 225);
         doc.setLineWidth(0.3);
-        doc.line(marginX, marginTop + 3, pageW - marginX, marginTop + 3);
+        doc.line(margin, margin + 7, pageW - margin, margin + 7);
 
-        if (r.thumbnail) {
+        if (item.imageDataUrl) {
           try {
-            const img = await loadImageElement(r.thumbnail);
-            const ratio = Math.min(maxImgW / img.width, maxImgH / img.height);
-            const drawW = img.width * ratio;
-            const drawH = img.height * ratio;
+            const props = doc.getImageProperties(item.imageDataUrl);
+            const ratio = Math.min(maxImgW / props.width, maxImgH / props.height);
+            const drawW = props.width * ratio;
+            const drawH = props.height * ratio;
             const drawX = (pageW - drawW) / 2;
-            const drawY = marginTop + 7;
+            const drawY = margin + headerHeight + (maxImgH - drawH) / 2;
 
-            doc.addImage(r.thumbnail, 'JPEG', drawX, drawY, drawW, drawH, undefined, 'FAST');
-          } catch (_) {
+            doc.addImage(item.imageDataUrl, 'JPEG', drawX, drawY, drawW, drawH, undefined, 'FAST');
+          } catch (err) {
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(10);
-            doc.text('(Receipt image unavailable)', pageW / 2, 60, { align: 'center' });
+            doc.setTextColor(100, 116, 139);
+            doc.text('(Receipt image unavailable for this record)', margin, margin + 25);
           }
         } else {
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(10);
-          doc.text('(No image attached to this record)', pageW / 2, 60, { align: 'center' });
+          doc.setTextColor(100, 116, 139);
+          doc.text('(No image attached to this receipt record)', margin, margin + 25);
         }
-      }
+
+        // Subtle footer
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text(`SnapLedger • TERATAK   |   Category: ${item.category || 'Other'}   |   Page ${index + 1} of ${itemsList.length}`, margin, pageH - 8);
+      });
 
       return doc;
     }
 
-    async function downloadSingleReceiptPdf(record) {
-      try {
-        const doc = await buildA4PdfDocument([record]);
-        const baseName = buildStandardBaseFilename(record.date, record.merchant, record.account);
-        doc.save(`${baseName}.pdf`);
-        showToast(`Saved ${baseName}.pdf`, 'success');
-      } catch (err) {
-        console.error('PDF generation failed:', err);
-        showToast(err.message || 'Could not generate PDF.', 'error');
-      }
-    }
-
-    async function downloadCurrentDraftPdf() {
-      if (!currentImageDataUrl) return;
-      const draftRecord = {
-        date: el.dateInput.value || new Date().toISOString().split('T')[0],
-        merchant: el.merchantInput.value.trim() || 'Receipt',
-        account: selectedAccount || 'Personal',
-        currency: el.currencyInput.value,
-        amount: parseFloat(el.amountInput.value) || 0,
-        taxDeductible: el.taxDeductibleInput.checked,
-        thumbnail: currentImageDataUrl
-      };
-      await downloadSingleReceiptPdf(draftRecord);
-    }
-
-    async function downloadBulkA4Pdf(useFiltered = false) {
-      const list = useFiltered ? getFilteredReceipts() : receipts;
-      if (list.length === 0) {
-        showToast('No receipts available to export as PDF.', 'warning');
+    function downloadCurrentDraftA4Pdf() {
+      if (!currentImageDataUrl) {
+        showToast('Capture or upload a receipt first.', 'warning');
         return;
       }
-      showToast(`Generating ${list.length}-page A4 PDF...`, 'info');
-      try {
-        const doc = await buildA4PdfDocument(list);
-        const scopeTag = useFiltered && el.filterAccount.value !== 'ALL'
-          ? el.filterAccount.value.replace(/\//g, '-').replace(/[\\:*?"<>|]/g, '')
-          : (useFiltered ? 'Filtered' : 'All');
-        const dateTag = new Date().toISOString().split('T')[0].replace(/-/g, '_');
-        doc.save(`${dateTag} - SnapLedger Bulk_${scopeTag} (${list.length} pages).pdf`);
-        showToast(`Downloaded ${list.length}-page A4 PDF!`, 'success');
-      } catch (err) {
-        console.error('Bulk PDF error:', err);
-        showToast(err.message || 'Bulk PDF generation failed.', 'error');
+      const draftItem = {
+        merchant: el.merchantInput.value.trim() || 'Receipt',
+        date: el.dateInput.value || new Date().toISOString().split('T')[0],
+        amount: parseFloat(el.amountInput.value) || 0,
+        currency: el.currencyInput.value || 'MYR',
+        category: el.categoryInput.value || 'Other',
+        account: selectedAccount || 'TERATAK',
+        taxDeductible: el.taxDeductibleInput.checked,
+        imageDataUrl: currentImageDataUrl
+      };
+      const baseName = buildStandardBaseFilename(draftItem.date, draftItem.merchant, draftItem.account);
+      const doc = generateA4PdfDocument([draftItem]);
+      doc.save(`${baseName}.pdf`);
+      showToast(`Saved ${baseName}.pdf`, 'success');
+    }
+
+    function downloadSingleRecordA4Pdf(record) {
+      if (!record) return;
+      const baseName = buildStandardBaseFilename(record.date, record.merchant, record.account);
+      const doc = generateA4PdfDocument([{
+        ...record,
+        imageDataUrl: record.thumbnail
+      }]);
+      doc.save(`${baseName}.pdf`);
+      showToast(`Saved ${baseName}.pdf`, 'success');
+    }
+
+    function downloadBulkA4Pdf(recordsList, labelSuffix = 'TERATAK') {
+      if (!recordsList || recordsList.length === 0) {
+        showToast('No receipts available to export.', 'warning');
+        return;
       }
+      const prepared = recordsList.map(r => ({
+        ...r,
+        imageDataUrl: r.thumbnail
+      }));
+      const doc = generateA4PdfDocument(prepared);
+      const today = new Date().toISOString().split('T')[0].replace(/-/g, '_');
+      const filename = `${today} - Bulk Receipts (${recordsList.length} pages)_${labelSuffix}.pdf`;
+      doc.save(filename);
+      showToast(`Exported ${recordsList.length}-page A4 PDF!`, 'success');
     }
 
     // =========================================================================
-    // GEMINI AI OCR + 4-CORNER RECEIPT BOUNDING DETECTION
+    // GEMINI AI OCR + 4-CORNER DETECTION
     // =========================================================================
-    function normalizeReceiptDate(rawDate) {
-      if (!rawDate) return '';
-      const cleaned = String(rawDate).trim().split(/[T\s]/)[0];
-      if (/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) return cleaned;
+    function normalizeReceiptDate(rawDateStr) {
+      const today = new Date().toISOString().split('T')[0];
+      if (!rawDateStr || typeof rawDateStr !== 'string') return '';
+      const cleaned = rawDateStr.trim();
 
-      const dmy = cleaned.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
-      if (dmy) {
-        const day = dmy[1].padStart(2, '0');
-        const month = dmy[2].padStart(2, '0');
-        const year = dmy[3].length === 2 ? '20' + dmy[3] : dmy[3];
-        if (Number(month) >= 1 && Number(month) <= 12 && Number(day) >= 1 && Number(day) <= 31) {
-          return `${year}-${month}-${day}`;
-        }
+      const isoMatch = cleaned.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+      if (isoMatch) {
+        const y = isoMatch[1];
+        const m = isoMatch[2].padStart(2, '0');
+        const d = isoMatch[3].padStart(2, '0');
+        if (+m >= 1 && +m <= 12 && +d >= 1 && +d <= 31) return `${y}-${m}-${d}`;
       }
 
-      const parsedObj = new Date(rawDate);
-      if (!isNaN(parsedObj.getTime())) {
-        return parsedObj.toISOString().split('T')[0];
+      const dmyMatch = cleaned.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
+      if (dmyMatch) {
+        const d = dmyMatch[1].padStart(2, '0');
+        const m = dmyMatch[2].padStart(2, '0');
+        let y = dmyMatch[3];
+        if (y.length === 2) y = (parseInt(y, 10) > 50 ? '19' : '20') + y;
+        if (+m >= 1 && +m <= 12 && +d >= 1 && +d <= 31) return `${y}-${m}-${d}`;
       }
-      return '';
+
+      const parsed = new Date(cleaned);
+      if (!isNaN(parsed.getTime())) return parsed.toISOString().split('T')[0];
+      return today;
     }
 
-    async function fetchWithBackoff(url, options, maxRetries = 4) {
-      let delay = 1000;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          const response = await fetch(url, options);
-          if (response.ok) return response;
-          if (response.status === 429 || response.status >= 500) {
-            if (attempt === maxRetries) throw new Error(`HTTP ${response.status}`);
-            await new Promise(r => setTimeout(r, delay));
-            delay *= 2;
-            continue;
-          }
-          const errText = await response.text();
-          throw new Error(`API Error ${response.status}: ${errText}`);
-        } catch (err) {
-          if (attempt === maxRetries) throw err;
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-    }
-
-    async function runGeminiOCR(targetDataUrl = null) {
-      const sourceUrl = targetDataUrl || rawSourceDataUrl || currentImageDataUrl;
-      if (!sourceUrl) return;
-      const base64Payload = sourceUrl.split(',')[1];
-
-      const activeKey = (geminiApiKey || '').trim();
+    async function runGeminiOCR(base64Data, mimeType) {
+      const activeKey = (geminiApiKey || el.geminiKeyInput.value || '').trim();
       if (!activeKey) {
         el.cropAiStatusPill.classList.add('hidden');
-        showToast('Add your Gemini API key in Setup for AI OCR & auto-corners.', 'warning');
+        showToast('Enter your Gemini API key in Setup to enable AI auto-scan.', 'warning');
         return;
       }
 
       el.ocrLoadingOverlay.classList.remove('hidden');
-      el.cropAiStatusPill.textContent = 'AI Detecting Corners & Text...';
+      el.cropAiStatusPill.textContent = 'AI Detecting Corners...';
       el.cropAiStatusPill.classList.remove('hidden');
       el.aiBadge.classList.add('hidden');
-      el.saveReceiptBtn.disabled = true;
 
-      const prompt = `Analyze this receipt image carefully and extract structured data plus the physical receipt paper's bounding box:
-- merchant: The business or store name.
-- date: Transaction/receipt date printed on the receipt (Malaysian receipts use Day/Month/Year order like DD/MM/YYYY or DD-MM-YY). Convert strictly to YYYY-MM-DD. Return "" only if no date exists.
-- amount: Final grand total paid as a plain number.
-- currency: 3-letter ISO currency code (e.g., MYR, USD, SGD, EUR, GBP, JPY). Default to MYR if RM is shown or ambiguous.
-- category: Closest match from ["Food & Dining", "Groceries", "Transport & Fuel", "Shopping", "Utilities & Bills", "Health & Pharmacy", "Office & Business", "Other"].
-- notes: Concise 3-8 word summary of purchased items.
-- box: Normalized 0..1000 bounding box [ymin, xmin, ymax, xmax] tightly enclosing the physical receipt paper.`;
-
-      const payload = {
-        contents: [{
-          role: "user",
-          parts: [
-            { text: prompt },
-            { inlineData: { mimeType: 'image/jpeg', data: base64Payload } }
-          ]
-        }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              merchant: { type: "STRING" },
-              date: { type: "STRING" },
-              amount: { type: "NUMBER" },
-              currency: { type: "STRING" },
-              category: { type: "STRING" },
-              notes: { type: "STRING" },
-              box: {
-                type: "ARRAY",
-                items: { type: "NUMBER" }
-              }
-            },
-            required: ["merchant", "date", "amount", "currency", "category", "notes", "box"]
-          }
-        }
-      };
-
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(activeKey)}`;
+      const prompt = `Analyze this receipt photo and extract structured fields plus the 4 corner coordinates of the physical receipt paper.
+Return ONLY a raw JSON object (no markdown fences) with these exact keys:
+{
+  "merchant": "Store or business name (string)",
+  "date": "Printed receipt date in YYYY-MM-DD format (convert DD/MM/YYYY or DD-MM-YY accurately; empty string if unreadable)",
+  "total": 0.00,
+  "currency": "3-letter currency code such as MYR, USD, SGD, EUR (default MYR if RM or unspecified)",
+  "category": "One of: Food & Dining, Groceries, Transport & Fuel, Shopping, Utilities & Bills, Health & Pharmacy, Office & Business, Other",
+  "notes": "Brief 3-6 word summary of items purchased",
+  "corners": [
+    {"x": 100, "y": 80},
+    {"x": 900, "y": 80},
+    {"x": 900, "y": 920},
+    {"x": 100, "y": 920}
+  ]
+}
+For "corners", provide the [top-left, top-right, bottom-right, bottom-left] coordinates of the receipt paper on a 0 to 1000 normalized scale.`;
 
       try {
-        const response = await fetchWithBackoff(apiUrl, {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(activeKey)}`;
+        const response = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json'
+            }
+          })
         });
-        const result = await response.json();
-        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('Empty OCR response from AI.');
 
-        const parsed = JSON.parse(rawText);
+        if (!response.ok) {
+          const errBody = await response.json().catch(() => ({}));
+          throw new Error(errBody?.error?.message || `API Error ${response.status}`);
+        }
+
+        const result = await response.json();
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const cleanedJson = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+        const parsed = JSON.parse(cleanedJson);
 
         if (parsed.merchant) el.merchantInput.value = parsed.merchant;
         const normalizedDate = normalizeReceiptDate(parsed.date);
-        if (normalizedDate) {
-          el.dateInput.value = normalizedDate;
-        } else {
-          showToast('Receipt date was unclear — please verify the date field.', 'warning');
-        }
-        if (typeof parsed.amount === 'number' && !isNaN(parsed.amount)) {
-          el.amountInput.value = parsed.amount.toFixed(2);
+        if (normalizedDate) el.dateInput.value = normalizedDate;
+        if (typeof parsed.total === 'number' && !isNaN(parsed.total)) {
+          el.amountInput.value = parsed.total.toFixed(2);
         }
         if (parsed.currency) {
-          const exists = Array.from(el.currencyInput.options).some(o => o.value === parsed.currency.toUpperCase());
-          if (exists) el.currencyInput.value = parsed.currency.toUpperCase();
+          const upperCurr = parsed.currency.toUpperCase();
+          if ([...el.currencyInput.options].some(o => o.value === upperCurr)) {
+            el.currencyInput.value = upperCurr;
+          }
         }
-        if (parsed.category) {
-          const exists = Array.from(el.categoryInput.options).some(o => o.value === parsed.category);
-          el.categoryInput.value = exists ? parsed.category : 'Other';
+        if (parsed.category && [...el.categoryInput.options].some(o => o.value === parsed.category)) {
+          el.categoryInput.value = parsed.category;
         }
         if (parsed.notes) el.notesInput.value = parsed.notes;
 
-        if (Array.isArray(parsed.box) && parsed.box.length === 4) {
-          const [ymin, xmin, ymax, xmax] = parsed.box.map(v => Math.max(0, Math.min(1000, Number(v) || 0)));
-          if (xmax > xmin + 40 && ymax > ymin + 40) {
-            aiSuggestedCorners = [
-              { x: xmin, y: ymin },
-              { x: xmax, y: ymin },
-              { x: xmax, y: ymax },
-              { x: xmin, y: ymax }
-            ];
-            if (!userAdjustedCorners) {
-              cropCorners = aiSuggestedCorners.map(p => ({ ...p }));
-              updateCropOverlayUI();
+        // Apply AI-detected 4 corners if valid
+        if (Array.isArray(parsed.corners) && parsed.corners.length === 4) {
+          const validCorners = parsed.corners.map(pt => ({
+            x: Math.max(0, Math.min(1000, Number(pt.x) || 0)),
+            y: Math.max(0, Math.min(1000, Number(pt.y) || 0))
+          }));
+          aiSuggestedCorners = validCorners;
+
+          if (!userAdjustedCorners) {
+            cropCorners = validCorners.map(p => ({ ...p }));
+            if (!el.cropModal.classList.contains('hidden')) {
+              renderCropOverlay();
+            } else {
+              applyPerspectiveFlatten(false);
             }
           }
         }
 
         el.aiBadge.classList.remove('hidden');
-        el.cropAiStatusPill.textContent = 'AI Ready';
+        el.cropAiStatusPill.textContent = 'AI Corners Ready';
         updateFilenamePreview();
-        if (normalizedDate) {
-          showToast('AI extracted receipt details!', 'success');
-        }
+        showToast('AI extracted receipt details!', 'success');
       } catch (err) {
-        console.error('OCR Error:', err);
+        console.error('Gemini OCR error:', err);
         el.cropAiStatusPill.classList.add('hidden');
-        showToast('Could not auto-read receipt. Enter details manually.', 'warning');
+        showToast(`AI OCR issue: ${err.message}`, 'warning');
       } finally {
         el.ocrLoadingOverlay.classList.add('hidden');
-        el.saveReceiptBtn.disabled = false;
       }
     }
 
     // =========================================================================
-    // GOOGLE SHEETS & DRIVE SYNC (WITH STANDARDIZED FILENAME & A4 PDF)
-    // =========================================================================
-    async function syncReceiptToGoogle(record, imageBase64, mimeType) {
-      if (!webhookUrl) return { synced: false };
-
-      const baseFileName = buildStandardBaseFilename(record.date, record.merchant, record.account);
-      let pdfBase64 = null;
-
-      if (record.thumbnail) {
-        try {
-          const pdfDoc = await buildA4PdfDocument([record]);
-          const pdfDataUri = pdfDoc.output('datauristring');
-          pdfBase64 = pdfDataUri.split(',')[1];
-        } catch (pdfErr) {
-          console.warn('PDF generation during sync fell back to image:', pdfErr);
-        }
-      }
-
-      const sendImage = driveUploadFormat === 'pdf_and_jpg' || !pdfBase64;
-
-      const payload = {
-        merchant: record.merchant,
-        date: record.date,
-        amount: record.amount,
-        currency: record.currency,
-        category: record.category,
-        account: record.account || 'Personal',
-        taxDeductible: Boolean(record.taxDeductible),
-        notes: record.notes,
-        baseFileName: baseFileName,
-        pdfBase64: pdfBase64,
-        imageBase64: sendImage ? (imageBase64 || null) : null,
-        mimeType: mimeType || 'image/jpeg'
-      };
-
-      const response = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        throw new Error(`Google Script returned HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
-      if (data.status === 'success') {
-        return { synced: true, driveUrl: data.fileUrl || '' };
-      }
-      throw new Error(data.message || 'Unknown Google Apps Script error');
-    }
-
-    async function testGoogleConnection() {
-      const url = el.webhookUrlInput.value.trim();
-      if (!url) {
-        showToast('Please paste your Google Apps Script Web App URL first.', 'warning');
-        return;
-      }
-
-      el.testWebhookBtn.disabled = true;
-      el.testWebhookBtn.textContent = 'Testing...';
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'test' })
-        });
-        const data = await res.json();
-        if (data.status === 'success') {
-          showToast(data.message || 'Connected to Google Sheets & Drive!', 'success');
-        } else {
-          showToast('Script error: ' + (data.message || 'Check deployment'), 'error');
-        }
-      } catch (err) {
-        showToast('Connection failed. Ensure Web App access is set to "Anyone".', 'error');
-      } finally {
-        el.testWebhookBtn.disabled = false;
-        el.testWebhookBtn.textContent = 'Test Google Sync';
-      }
-    }
-
-    function updateConnectionUI() {
-      const hasAiKey = Boolean((geminiApiKey || '').trim());
-      if (webhookUrl && hasAiKey) {
-        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-all active:scale-[0.98] cursor-pointer';
-        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        el.syncStatusText.textContent = 'AI & Google Ready';
-        el.saveBtnLabel.textContent = 'Save & Sync to Google';
-      } else if (hasAiKey) {
-        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-all active:scale-[0.98] cursor-pointer';
-        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-indigo-500';
-        el.syncStatusText.textContent = 'AI Ready (Local)';
-        el.saveBtnLabel.textContent = 'Save Receipt Locally';
-      } else {
-        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-all active:scale-[0.98] cursor-pointer';
-        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        el.syncStatusText.textContent = 'Add API Key';
-        el.saveBtnLabel.textContent = webhookUrl ? 'Save & Sync to Google' : 'Save Receipt Locally';
-      }
-    }
-
-    // =========================================================================
-    // COMPANY / ACCOUNT REGISTRY MANAGEMENT
+    // ACCOUNT / COMPANY MANAGEMENT
     // =========================================================================
     function renderAccountUI() {
       el.accountTickList.innerHTML = accounts.map(acc => {
-        const isSelected = acc === selectedAccount;
+        const isChecked = acc === selectedAccount;
         return `
-          <button type="button" onclick="selectAccount('${escapeHtml(acc).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-            isSelected
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all select-none ${
+            isChecked
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-              : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
           }">
-            <i data-lucide="${isSelected ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
+            <input type="radio" name="selectedAccountRadio" value="${escapeHtml(acc)}" ${isChecked ? 'checked' : ''} class="hidden">
+            <span class="w-3.5 h-3.5 rounded-full flex items-center justify-center border ${isChecked ? 'border-white bg-white text-indigo-600' : 'border-slate-300'}">
+              ${isChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>' : ''}
+            </span>
             <span>${escapeHtml(acc)}</span>
-          </button>
+          </label>
         `;
       }).join('');
-      lucide.createIcons({ nodes: [el.accountTickList] });
 
-      const prevFilter = el.filterAccount.value || 'ALL';
-      const allKnownAccounts = Array.from(new Set([
-        ...accounts,
-        ...receipts.map(r => r.account).filter(Boolean)
-      ]));
+      el.accountTickList.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          selectedAccount = e.target.value;
+          renderAccountUI();
+          updateFilenamePreview();
+        });
+      });
+
+      const prevFilter = el.filterAccount.value;
       el.filterAccount.innerHTML = `<option value="ALL">All Companies / Accounts</option>` +
-        allKnownAccounts.map(acc => `<option value="${escapeHtml(acc)}">${escapeHtml(acc)}</option>`).join('');
-      el.filterAccount.value = allKnownAccounts.includes(prevFilter) ? prevFilter : 'ALL';
+        accounts.map(acc => `<option value="${escapeHtml(acc)}">${escapeHtml(acc)}</option>`).join('');
+      if ([...el.filterAccount.options].some(o => o.value === prevFilter)) {
+        el.filterAccount.value = prevFilter;
+      }
 
-      el.manageAccountsList.innerHTML = accounts.map(acc => {
-        const count = receipts.filter(r => (r.account || 'Personal') === acc).length;
-        return `
-          <div class="px-3.5 py-2.5 bg-white flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(acc)}</p>
-              <p class="text-[11px] text-slate-400">${count} receipt${count === 1 ? '' : 's'} tagged</p>
-            </div>
-            <button type="button" onclick="removeAccount('${escapeHtml(acc).replace(/'/g, "\\'")}')" title="Remove" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer ${accounts.length <= 1 ? 'opacity-30 pointer-events-none' : ''}">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
+      el.manageAccountsList.innerHTML = accounts.map((acc, idx) => `
+        <div class="px-3.5 py-2.5 flex items-center justify-between bg-white text-xs sm:text-sm">
+          <span class="font-semibold text-slate-800">${escapeHtml(acc)}</span>
+          ${accounts.length > 1 ? `
+            <button type="button" data-remove-account="${idx}" class="text-rose-500 hover:text-rose-700 p-1 rounded-lg hover:bg-rose-50 cursor-pointer" title="Remove">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
-          </div>
-        `;
-      }).join('');
+          ` : '<span class="text-[11px] text-slate-400">Default</span>'}
+        </div>
+      `).join('');
+
       lucide.createIcons({ nodes: [el.manageAccountsList] });
+      el.manageAccountsList.querySelectorAll('[data-remove-account]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-remove-account'), 10);
+          const removed = accounts[i];
+          accounts.splice(i, 1);
+          if (selectedAccount === removed) selectedAccount = accounts[0];
+          persistAccounts();
+          renderAccountUI();
+          updateFilenamePreview();
+          showToast(`Removed "${removed}"`, 'info');
+        });
+      });
     }
 
-    function selectAccount(name) {
-      selectedAccount = name;
-      renderAccountUI();
-      updateFilenamePreview();
-    }
-
-    function addAccount(name) {
-      const cleaned = name.trim();
-      if (!cleaned) return;
-      if (accounts.some(a => a.toLowerCase() === cleaned.toLowerCase())) {
-        showToast(`"${cleaned}" is already registered.`, 'warning');
+    function addNewAccount(name) {
+      const clean = name.trim();
+      if (!clean) return;
+      if (accounts.some(a => a.toLowerCase() === clean.toLowerCase())) {
+        selectedAccount = accounts.find(a => a.toLowerCase() === clean.toLowerCase());
+        renderAccountUI();
+        updateFilenamePreview();
+        showToast(`Selected "${selectedAccount}"`, 'info');
         return;
       }
-      accounts.push(cleaned);
-      selectedAccount = cleaned;
+      accounts.push(clean);
+      selectedAccount = clean;
       persistAccounts();
       renderAccountUI();
       updateFilenamePreview();
-      showToast(`Registered "${cleaned}"!`, 'success');
-    }
-
-    function removeAccount(name) {
-      if (accounts.length <= 1) {
-        showToast('Keep at least one company or account.', 'warning');
-        return;
-      }
-      accounts = accounts.filter(a => a !== name);
-      if (selectedAccount === name) selectedAccount = accounts[0];
-      persistAccounts();
-      renderAccountUI();
-      updateFilenamePreview();
-      showToast(`Removed "${name}" from registry.`, 'info');
+      showToast(`Registered "${clean}"`, 'success');
     }
 
     // =========================================================================
-    // FORM SUBMISSION & RECORD MANAGEMENT
+    // SAVE & SYNC TO GOOGLE SHEETS + GOOGLE DRIVE (A4 PDF & OPTIONAL JPG)
     // =========================================================================
     async function handleFormSubmit(e) {
       e.preventDefault();
-
       const merchant = el.merchantInput.value.trim();
       const date = el.dateInput.value;
       const amount = parseFloat(el.amountInput.value);
-      const currency = el.currencyInput.value;
-      const category = el.categoryInput.value;
-      const account = selectedAccount || accounts[0] || 'Personal';
-      const taxDeductible = el.taxDeductibleInput.checked;
-      const notes = el.notesInput.value.trim();
 
       if (!merchant || !date || isNaN(amount)) {
-        showToast('Please complete Merchant, Date, and Amount.', 'warning');
+        showToast('Please fill in Merchant, Date, and Total Amount.', 'error');
         return;
       }
 
       el.saveReceiptBtn.disabled = true;
-      const originalLabel = el.saveBtnLabel.textContent;
-      el.saveBtnLabel.textContent = webhookUrl ? 'Generating A4 PDF & Syncing...' : 'Saving...';
+      el.saveBtnLabel.textContent = 'Generating A4 PDF & Saving...';
 
-      const newRecord = {
-        id: 'rcpt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      const baseFileName = buildStandardBaseFilename(date, merchant, selectedAccount);
+      let pdfBase64 = null;
+
+      if (currentImageDataUrl) {
+        try {
+          const pdfDoc = generateA4PdfDocument([{
+            merchant,
+            date,
+            amount,
+            currency: el.currencyInput.value,
+            category: el.categoryInput.value,
+            account: selectedAccount,
+            taxDeductible: el.taxDeductibleInput.checked,
+            imageDataUrl: currentImageDataUrl
+          }]);
+          const dataUriString = pdfDoc.output('datauristring');
+          pdfBase64 = dataUriString.split(',')[1];
+        } catch (pdfErr) {
+          console.error('PDF generation failed:', pdfErr);
+        }
+      }
+
+      const record = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         merchant,
         date,
         amount,
-        currency,
-        category,
-        account,
-        taxDeductible,
-        notes,
+        currency: el.currencyInput.value,
+        category: el.categoryInput.value,
+        account: selectedAccount,
+        taxDeductible: el.taxDeductibleInput.checked,
+        notes: el.notesInput.value.trim(),
         thumbnail: currentImageDataUrl,
+        baseFileName,
         synced: false,
         driveUrl: '',
         createdAt: new Date().toISOString()
       };
 
-      if (webhookUrl) {
-        try {
-          const syncResult = await syncReceiptToGoogle(newRecord, currentImageBase64, currentImageMime);
-          if (syncResult.synced) {
-            newRecord.synced = true;
-            newRecord.driveUrl = syncResult.driveUrl;
-            showToast('Saved A4 PDF to Drive & logged to Sheets!', 'success');
-          }
-        } catch (err) {
-          console.error('Google Sync Error:', err);
-          showToast('Saved locally. Google sync failed — retry anytime.', 'warning');
-        }
-      } else {
-        showToast('Saved locally! Download A4 PDF anytime from the list below.', 'success');
-      }
-
-      receipts.unshift(newRecord);
+      receipts.unshift(record);
       persistReceipts();
-      renderAccountUI();
       renderReceipts();
 
-      el.receiptForm.reset();
+      if (webhookUrl) {
+        el.saveBtnLabel.textContent = 'Syncing to Google Drive & Sheets...';
+        try {
+          const payload = {
+            ...record,
+            thumbnail: undefined,
+            pdfBase64: pdfBase64,
+            imageBase64: driveUploadFormat === 'pdf_and_jpg' ? currentImageBase64 : null,
+            mimeType: currentImageMime
+          };
+
+          const resp = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const resJson = await resp.json();
+          if (resJson.status === 'success') {
+            record.synced = true;
+            record.driveUrl = resJson.fileUrl || '';
+            persistReceipts();
+            renderReceipts();
+            showToast('Saved & synced A4 PDF to Google Drive!', 'success');
+          } else {
+            throw new Error(resJson.message || 'Sync failed');
+          }
+        } catch (err) {
+          console.error('Cloud sync error:', err);
+          showToast('Saved locally. Cloud sync failed—click Retry icon anytime.', 'warning');
+        }
+      } else {
+        showToast('Receipt saved locally! Connect Google in Setup for Drive sync.', 'success');
+      }
+
+      // Reset form for next receipt
+      el.merchantInput.value = '';
+      el.amountInput.value = '';
+      el.notesInput.value = '';
+      el.taxDeductibleInput.checked = false;
       setDefaultDate();
-      clearActiveImage();
+      clearSelectedImage();
+
       el.saveReceiptBtn.disabled = false;
-      el.saveBtnLabel.textContent = originalLabel;
+      el.saveBtnLabel.textContent = 'Save & Sync Receipt';
     }
 
-    async function resyncSingleReceipt(id) {
+    async function retryCloudSync(recordId) {
+      const record = receipts.find(r => r.id === recordId);
+      if (!record) return;
       if (!webhookUrl) {
-        openSetupModal();
-        showToast('Connect your Google Apps Script URL to sync.', 'info');
+        el.setupModal.classList.remove('hidden');
+        showToast('Add your Google Apps Script Web App URL first.', 'warning');
         return;
       }
 
-      const record = receipts.find(r => r.id === id);
-      if (!record) return;
+      showToast('Syncing receipt to Google...', 'info');
+      let pdfBase64 = null;
+      let imgBase64 = null;
 
-      const btn = document.querySelector(`[data-resync-id="${id}"]`);
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>`;
-        lucide.createIcons({ nodes: [btn] });
+      if (record.thumbnail) {
+        try {
+          const pdfDoc = generateA4PdfDocument([{
+            ...record,
+            imageDataUrl: record.thumbnail
+          }]);
+          pdfBase64 = pdfDoc.output('datauristring').split(',')[1];
+          if (driveUploadFormat === 'pdf_and_jpg') {
+            imgBase64 = record.thumbnail.split(',')[1];
+          }
+        } catch (e) {
+          console.error(e);
+        }
       }
 
       try {
-        const rawBase64 = record.thumbnail ? record.thumbnail.split(',')[1] : null;
-        const result = await syncReceiptToGoogle(record, rawBase64, 'image/jpeg');
-        if (result.synced) {
+        const resp = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ...record,
+            thumbnail: undefined,
+            baseFileName: record.baseFileName || buildStandardBaseFilename(record.date, record.merchant, record.account),
+            pdfBase64,
+            imageBase64: imgBase64,
+            mimeType: 'image/jpeg'
+          })
+        });
+        const resJson = await resp.json();
+        if (resJson.status === 'success') {
           record.synced = true;
-          record.driveUrl = result.driveUrl;
+          record.driveUrl = resJson.fileUrl || '';
           persistReceipts();
           renderReceipts();
           showToast('Synced to Google Drive & Sheets!', 'success');
+        } else {
+          throw new Error(resJson.message || 'Sync error');
         }
       } catch (err) {
-        console.error('Resync failed:', err);
-        showToast('Sync failed. Check your Google Apps Script URL.', 'error');
-        renderReceipts();
+        showToast(`Sync failed: ${err.message}`, 'error');
       }
     }
 
     // =========================================================================
-    // RENDERING & STATS
+    // LEDGER RENDERING & FILTERING
     // =========================================================================
-    function updateStats() {
-      const totalCount = receipts.length;
-      const syncedCount = receipts.filter(r => r.synced).length;
-      const primaryCurrency = receipts[0]?.currency || 'MYR';
-      const totalSum = receipts.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-
-      const currentMonthPrefix = new Date().toISOString().slice(0, 7);
-      const monthSum = receipts
-        .filter(r => (r.date || '').startsWith(currentMonthPrefix))
-        .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-
-      el.statTotalAmount.textContent = `${primaryCurrency} ${totalSum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      el.statMonthAmount.textContent = `This month: ${primaryCurrency} ${monthSum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      el.statTotalCount.textContent = totalCount;
-      el.statSyncedCount.textContent = `${syncedCount} / ${totalCount}`;
-      el.statSyncHint.textContent = webhookUrl ? 'Auto-sync enabled' : 'Click "Setup" to enable';
-    }
-
     function getFilteredReceipts() {
-      const query = el.searchInput.value.trim().toLowerCase();
+      const q = el.searchInput.value.trim().toLowerCase();
       const accFilter = el.filterAccount.value;
       const catFilter = el.filterCategory.value;
       const taxOnly = el.filterTaxOnly.checked;
 
       return receipts.filter(r => {
-        const recordAcc = r.account || 'Personal';
-        const matchesQuery = !query ||
-          (r.merchant || '').toLowerCase().includes(query) ||
-          (r.notes || '').toLowerCase().includes(query) ||
-          recordAcc.toLowerCase().includes(query) ||
-          (r.date || '').includes(query);
-        const matchesAcc = accFilter === 'ALL' || recordAcc === accFilter;
-        const matchesCat = catFilter === 'ALL' || r.category === catFilter;
-        const matchesTax = !taxOnly || Boolean(r.taxDeductible);
-        return matchesQuery && matchesAcc && matchesCat && matchesTax;
+        if (accFilter !== 'ALL' && r.account !== accFilter) return false;
+        if (catFilter !== 'ALL' && r.category !== catFilter) return false;
+        if (taxOnly && !r.taxDeductible) return false;
+        if (q) {
+          const hay = `${r.merchant} ${r.account} ${r.category} ${r.notes} ${r.date}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
+    }
+
+    function updateStats() {
+      const total = receipts.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const currentMonthPrefix = new Date().toISOString().slice(0, 7);
+      const monthTotal = receipts
+        .filter(r => (r.date || '').startsWith(currentMonthPrefix))
+        .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const syncedCount = receipts.filter(r => r.synced).length;
+
+      el.statTotalAmount.textContent = `MYR ${total.toFixed(2)}`;
+      el.statMonthAmount.textContent = `This month: MYR ${monthTotal.toFixed(2)}`;
+      el.statTotalCount.textContent = receipts.length;
+      el.statSyncedCount.textContent = `${syncedCount} / ${receipts.length}`;
+      el.statSyncHint.textContent = webhookUrl ? 'SnapLedger-TERATAK connected' : 'Local browser mode';
     }
 
     function renderReceipts() {
       updateStats();
-
       const filtered = getFilteredReceipts();
-      const hasActiveFilter = el.searchInput.value.trim() !== '' ||
+      const isFiltered =
+        el.searchInput.value.trim() !== '' ||
         el.filterAccount.value !== 'ALL' ||
         el.filterCategory.value !== 'ALL' ||
         el.filterTaxOnly.checked;
 
-      if (hasActiveFilter && filtered.length > 0) {
-        const filteredSum = filtered.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-        const curr = filtered[0]?.currency || 'MYR';
-        const labelParts = [];
-        if (el.filterAccount.value !== 'ALL') labelParts.push(el.filterAccount.value);
-        if (el.filterTaxOnly.checked) labelParts.push('Tax Deductible');
-        const scopeLabel = labelParts.length ? labelParts.join(' • ') : 'Filtered';
-        el.filteredSummaryText.textContent = `${scopeLabel}: ${filtered.length} receipt${filtered.length === 1 ? '' : 's'} — Total ${curr} ${filteredSum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (isFiltered && receipts.length > 0) {
+        const subTotal = filtered.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        el.filteredSummaryText.textContent = `Showing ${filtered.length} matching receipt${filtered.length === 1 ? '' : 's'} • Subtotal: MYR ${subTotal.toFixed(2)}`;
         el.filteredSummaryBar.classList.remove('hidden');
       } else {
         el.filteredSummaryBar.classList.add('hidden');
@@ -2125,112 +1998,100 @@
 
       if (filtered.length === 0) {
         el.receiptList.innerHTML = `
-          <div class="p-10 text-center flex flex-col items-center justify-center text-slate-400">
-            <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-3">
-              <i data-lucide="inbox" class="w-6 h-6 text-slate-300"></i>
+          <div class="p-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+              <i data-lucide="receipt" class="w-6 h-6"></i>
             </div>
-            <p class="text-sm font-semibold text-slate-600">${receipts.length === 0 ? 'No receipts recorded yet' : 'No matching receipts found'}</p>
-            <p class="text-xs text-slate-400 mt-1 max-w-xs">${receipts.length === 0 ? 'Snap a receipt above—the 4-corner trapezium crop & perspective flattener will open automatically.' : 'Try adjusting your search or filter settings.'}</p>
+            <p class="text-sm font-semibold text-slate-700">${receipts.length === 0 ? 'No receipts logged yet' : 'No receipts match your filters'}</p>
+            <p class="text-xs text-slate-400">${receipts.length === 0 ? 'Snap or upload a receipt above to flatten and track it.' : 'Try clearing your search or filter selections.'}</p>
           </div>
         `;
         lucide.createIcons({ nodes: [el.receiptList] });
         return;
       }
 
-      el.receiptList.innerHTML = filtered.map(r => {
-        const recordAcc = r.account || 'Personal';
-        const thumbHtml = r.thumbnail
-          ? `<button type="button" onclick="openViewer('${r.id}')" class="w-12 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-indigo-400 transition-all cursor-pointer">
-              <img src="${r.thumbnail}" alt="Receipt" class="w-full h-full object-cover">
-            </button>`
-          : `<div class="w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 flex items-center justify-center shrink-0">
-              <i data-lucide="receipt" class="w-5 h-5"></i>
-            </div>`;
+      el.receiptList.innerHTML = filtered.map(r => `
+        <div class="p-4 sm:px-5 hover:bg-slate-50/80 transition-colors flex items-center gap-3.5">
+          <!-- Thumbnail -->
+          <button type="button" data-view-id="${r.id}" class="w-12 h-14 rounded-xl bg-slate-100 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center cursor-pointer group">
+            ${r.thumbnail
+              ? `<img src="${r.thumbnail}" alt="${escapeHtml(r.merchant)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">`
+              : `<i data-lucide="file-text" class="w-5 h-5 text-slate-400"></i>`}
+          </button>
 
-        const taxBadge = r.taxDeductible
-          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-2 py-0.5 rounded-full">
-              <i data-lucide="badge-check" class="w-3 h-3"></i>
-              Tax
-            </span>`
-          : '';
-
-        const syncBadge = r.synced
-          ? (r.driveUrl
-              ? `<a href="${escapeHtml(r.driveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full transition-colors">
-                  <i data-lucide="cloud-check" class="w-3 h-3"></i>
-                  Drive & Sheet
-                </a>`
-              : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                  <i data-lucide="cloud-check" class="w-3 h-3"></i>
-                  Synced
-                </span>`)
-          : `<button type="button" data-resync-id="${r.id}" onclick="resyncSingleReceipt('${r.id}')" title="Sync to Google Sheets & Drive" class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full transition-colors cursor-pointer">
-              <i data-lucide="cloud-upload" class="w-3 h-3"></i>
-              Sync Now
-            </button>`;
-
-        return `
-          <div class="p-4 hover:bg-slate-50/70 transition-colors flex items-center gap-3.5">
-            ${thumbHtml}
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(r.merchant)}</h3>
-                <span class="font-extrabold text-slate-900 text-sm shrink-0">${escapeHtml(r.currency)} ${Number(r.amount).toFixed(2)}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-slate-500">
-                <span class="inline-flex items-center gap-1">
-                  <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i>
-                  ${escapeHtml(r.date)}
-                </span>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">
-                  <i data-lucide="building-2" class="w-3 h-3"></i>
-                  ${escapeHtml(recordAcc)}
-                </span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${escapeHtml(r.category)}</span>
-                ${taxBadge}
-                ${syncBadge}
-                <button type="button" onclick="downloadRecordPdfById('${r.id}')" title="Download Print-Ready A4 PDF" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 border border-slate-200 px-2 py-0.5 rounded-full transition-colors cursor-pointer">
-                  <i data-lucide="file-down" class="w-3 h-3"></i>
-                  A4 PDF
-                </button>
-              </div>
-              ${r.notes ? `<p class="text-xs text-slate-400 truncate mt-1">${escapeHtml(r.notes)}</p>` : ''}
+          <!-- Details -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="font-bold text-slate-900 text-sm truncate">${escapeHtml(r.merchant)}</p>
+              ${r.taxDeductible ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 shrink-0">TAX</span>' : ''}
             </div>
-            <button type="button" onclick="promptDelete('${r.id}')" title="Delete Receipt" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+              <span>${escapeHtml(r.date)}</span>
+              <span>•</span>
+              <span class="font-semibold text-indigo-600">${escapeHtml(r.account || 'TERATAK')}</span>
+              <span>•</span>
+              <span>${escapeHtml(r.category)}</span>
+            </div>
+            ${r.notes ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.notes)}</p>` : ''}
           </div>
-        `;
-      }).join('');
+
+          <!-- Amount & Actions -->
+          <div class="text-right shrink-0 space-y-1.5">
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(r.currency)} ${Number(r.amount).toFixed(2)}</p>
+            <div class="flex items-center justify-end gap-1">
+              <button type="button" data-pdf-id="${r.id}" title="Download A4 PDF" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                <i data-lucide="file-down" class="w-3 h-3"></i>
+                A4 PDF
+              </button>
+
+              ${r.synced
+                ? (r.driveUrl
+                    ? `<a href="${escapeHtml(r.driveUrl)}" target="_blank" rel="noopener noreferrer" title="Open in Google Drive" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors"><i data-lucide="cloud-check" class="w-3.5 h-3.5"></i></a>`
+                    : `<span title="Synced" class="p-1.5 text-emerald-600"><i data-lucide="cloud-check" class="w-3.5 h-3.5"></i></span>`)
+                : `<button type="button" data-sync-id="${r.id}" title="Sync to Google Drive & Sheets" class="p-1.5 rounded-lg text-amber-500 hover:bg-amber-50 transition-colors cursor-pointer"><i data-lucide="cloud-off" class="w-3.5 h-3.5"></i></button>`
+              }
+
+              <button type="button" data-delete-id="${r.id}" title="Delete Receipt" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
 
       lucide.createIcons({ nodes: [el.receiptList] });
+
+      el.receiptList.querySelectorAll('[data-view-id]').forEach(btn => {
+        btn.addEventListener('click', () => openReceiptViewer(btn.getAttribute('data-view-id')));
+      });
+      el.receiptList.querySelectorAll('[data-pdf-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = receipts.find(r => r.id === btn.getAttribute('data-pdf-id'));
+          downloadSingleRecordA4Pdf(rec);
+        });
+      });
+      el.receiptList.querySelectorAll('[data-sync-id]').forEach(btn => {
+        btn.addEventListener('click', () => retryCloudSync(btn.getAttribute('data-sync-id')));
+      });
+      el.receiptList.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = btn.getAttribute('data-delete-id');
+          el.deleteModal.classList.remove('hidden');
+        });
+      });
     }
 
-    // =========================================================================
-    // MODALS & CSV EXPORT
-    // =========================================================================
-    function openSetupModal() {
-      el.geminiKeyInput.value = geminiApiKey;
-      el.webhookUrlInput.value = webhookUrl;
-      el.driveFormatSelect.value = driveUploadFormat;
-      el.setupModal.classList.remove('hidden');
-    }
+    function openReceiptViewer(id) {
+      const rec = receipts.find(r => r.id === id);
+      if (!rec) return;
+      activeViewerRecord = rec;
+      el.viewerTitle.textContent = rec.merchant;
+      el.viewerSubtitle.textContent = `${rec.date} • ${rec.account || 'TERATAK'} • ${rec.currency} ${Number(rec.amount).toFixed(2)}`;
+      el.viewerImg.src = rec.thumbnail || '';
+      el.viewerNotes.textContent = rec.notes || rec.category;
 
-    function closeSetupModal() {
-      el.setupModal.classList.add('hidden');
-      el.geminiKeyInput.type = 'password';
-    }
-
-    function openViewer(id) {
-      const r = receipts.find(item => item.id === id);
-      if (!r || !r.thumbnail) return;
-      activeViewerRecord = r;
-      el.viewerTitle.textContent = r.merchant;
-      el.viewerSubtitle.textContent = `${r.date} • ${r.account || 'Personal'} • ${r.currency} ${Number(r.amount).toFixed(2)} • ${r.category}${r.taxDeductible ? ' • Tax Deductible' : ''}`;
-      el.viewerImg.src = r.thumbnail;
-      el.viewerNotes.textContent = r.notes || 'No additional notes';
-      if (r.driveUrl) {
-        el.viewerDriveLink.href = r.driveUrl;
+      if (rec.driveUrl) {
+        el.viewerDriveLink.href = rec.driveUrl;
         el.viewerDriveLink.classList.remove('hidden');
       } else {
         el.viewerDriveLink.classList.add('hidden');
@@ -2238,104 +2099,114 @@
       el.viewerModal.classList.remove('hidden');
     }
 
-    function downloadRecordPdfById(id) {
-      const r = receipts.find(item => item.id === id);
-      if (r) downloadSingleReceiptPdf(r);
-    }
-
-    function promptDelete(id) {
-      pendingDeleteId = id;
-      el.deleteModal.classList.remove('hidden');
-    }
-
-    function exportToCSV(useFiltered = false) {
-      const list = useFiltered ? getFilteredReceipts() : receipts;
-      if (list.length === 0) {
+    // =========================================================================
+    // CSV EXPORT & CONNECTION STATUS UI
+    // =========================================================================
+    function exportReceiptsCsv(listToExport, suffix = 'TERATAK') {
+      if (!listToExport || listToExport.length === 0) {
         showToast('No receipts to export.', 'warning');
         return;
       }
       const headers = ['Date', 'Account / Company', 'Merchant', 'Amount', 'Currency', 'Category', 'Tax Deductible', 'Notes', 'Synced', 'Drive Link'];
-      const rows = list.map(r => [
+      const rows = listToExport.map(r => [
         r.date,
-        `"${(r.account || 'Personal').replace(/"/g, '""')}"`,
-        `"${(r.merchant || '').replace(/"/g, '""')}"`,
-        Number(r.amount).toFixed(2),
-        r.currency,
-        `"${(r.category || '').replace(/"/g, '""')}"`,
+        r.account || 'TERATAK',
+        `"${String(r.merchant || '').replace(/"/g, '""')}"`,
+        Number(r.amount || 0).toFixed(2),
+        r.currency || 'MYR',
+        `"${String(r.category || '').replace(/"/g, '""')}"`,
         r.taxDeductible ? 'Yes' : 'No',
-        `"${(r.notes || '').replace(/"/g, '""')}"`,
+        `"${String(r.notes || '').replace(/"/g, '""')}"`,
         r.synced ? 'Yes' : 'No',
         r.driveUrl || ''
       ].join(','));
 
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
       const link = document.createElement('a');
-      const scopeTag = useFiltered && el.filterAccount.value !== 'ALL'
-        ? el.filterAccount.value.replace(/[^a-zA-Z0-9_-]/g, '_')
-        : (useFiltered ? 'Filtered' : 'All');
-      link.href = url;
-      link.download = `SnapLedger_${scopeTag}_${new Date().toISOString().split('T')[0]}.csv`;
+      link.href = encodeURI(csvContent);
+      link.download = `SnapLedger_${suffix}_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(url);
-      showToast(`Exported ${list.length} receipt${list.length === 1 ? '' : 's'} to CSV!`, 'success');
+      link.remove();
+      showToast('CSV exported!', 'success');
     }
 
-    function copyAppsScript() {
-      const text = el.gasCodeBlock.textContent;
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('V2 Apps Script copied to clipboard!', 'success');
-      } catch (err) {
-        showToast('Failed to copy. Please select and copy manually.', 'error');
+    function updateConnectionUI() {
+      const hasKey = Boolean((geminiApiKey || '').trim());
+      const hasSheet = Boolean((webhookUrl || '').trim());
+
+      if (hasKey && hasSheet) {
+        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        el.syncStatusText.textContent = 'AI & Google Ready';
+        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-[0.98] cursor-pointer';
+      } else if (hasKey) {
+        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-indigo-500';
+        el.syncStatusText.textContent = 'AI Ready (Local)';
+        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition-all active:scale-[0.98] cursor-pointer';
+      } else {
+        el.syncStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        el.syncStatusText.textContent = 'Add API Key';
+        el.openSetupBtn.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all active:scale-[0.98] cursor-pointer';
       }
-      document.body.removeChild(textarea);
+    }
+
+    function loadSampleReceipt() {
+      const c = document.createElement('canvas');
+      c.width = 520;
+      c.height = 720;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 520, 720);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 26px monospace';
+      ctx.fillText('KEDAI HARDWARE TERATAK', 45, 90);
+      ctx.font = '18px monospace';
+      ctx.fillText('Date: 14/12/2026', 45, 140);
+      ctx.fillText('------------------------------------', 45, 175);
+      ctx.fillText('1x Heavy Duty Drill Bit     RM 48.00', 45, 220);
+      ctx.fillText('2x Wall Anchor Pack         RM 24.50', 45, 260);
+      ctx.fillText('------------------------------------', 45, 305);
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('TOTAL (MYR):                RM 72.50', 45, 355);
+
+      const sampleUrl = c.toDataURL('image/jpeg', 0.9);
+      rawSourceDataUrl = sampleUrl;
+      const img = new Image();
+      img.onload = () => {
+        rawSourceImage = img;
+        cropCorners = [
+          { x: 30, y: 30 },
+          { x: 970, y: 30 },
+          { x: 970, y: 970 },
+          { x: 30, y: 970 }
+        ];
+        applyPerspectiveFlatten(false);
+        el.merchantInput.value = 'Kedai Hardware Teratak';
+        el.dateInput.value = new Date().toISOString().split('T')[0];
+        el.amountInput.value = '72.50';
+        el.currencyInput.value = 'MYR';
+        el.categoryInput.value = 'Office & Business';
+        el.notesInput.value = 'Drill bit & wall anchor pack';
+        updateFilenamePreview();
+        showToast('Sample receipt loaded!', 'info');
+      };
+      img.src = sampleUrl;
     }
 
     // =========================================================================
-    // 4-NODE TRAPEZIUM DRAG INTERACTION & EVENT BINDINGS
+    // EVENT LISTENERS
     // =========================================================================
-    function bindCropDragEvents() {
-      const handles = el.cropImageContainer.querySelectorAll('.crop-handle');
-      handles.forEach(handle => {
-        handle.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          activeDragNodeIndex = Number(handle.dataset.node);
-          userAdjustedCorners = true;
-          handle.setPointerCapture(e.pointerId);
-        });
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (activeDragNodeIndex < 0) return;
-        const rect = el.cropSourceImg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-
-        const normX = Math.max(0, Math.min(1000, ((e.clientX - rect.left) / rect.width) * 1000));
-        const normY = Math.max(0, Math.min(1000, ((e.clientY - rect.top) / rect.height) * 1000));
-
-        cropCorners[activeDragNodeIndex] = { x: normX, y: normY };
-        updateCropOverlayUI();
-      });
-
-      window.addEventListener('pointerup', () => {
-        activeDragNodeIndex = -1;
-      });
-    }
-
     function bindEvents() {
-      bindCropDragEvents();
-
-      el.triggerUploadBtn.addEventListener('click', () => el.fileUploadInput.click());
+      // Camera & File Upload
       el.triggerCameraBtn.addEventListener('click', openLiveCamera);
+      el.triggerUploadBtn.addEventListener('click', () => el.fileUploadInput.click());
+      el.fileUploadInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImageUpload(e.target.files[0]);
+      });
+      el.cameraCaptureInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImageUpload(e.target.files[0]);
+      });
+
       el.closeCameraModal.addEventListener('click', stopLiveCamera);
       el.snapPhotoBtn.addEventListener('click', captureFromLiveCamera);
       el.switchCameraBtn.addEventListener('click', () => {
@@ -2343,48 +2214,61 @@
         openLiveCamera();
       });
 
-      el.fileUploadInput.addEventListener('change', (e) => {
-        if (e.target.files?.[0]) processImageFile(e.target.files[0]);
-      });
-      el.cameraCaptureInput.addEventListener('change', (e) => {
-        if (e.target.files?.[0]) processImageFile(e.target.files[0]);
-      });
-
-      ['dragenter', 'dragover'].forEach(evt => {
-        el.dropzone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          el.dropzone.classList.add('border-indigo-500', 'bg-indigo-50/50');
-        });
-      });
-      ['dragleave', 'drop'].forEach(evt => {
-        el.dropzone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          el.dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
-        });
-      });
-      el.dropzone.addEventListener('drop', (e) => {
-        const file = e.dataTransfer?.files?.[0];
-        if (file) processImageFile(file);
-      });
-
-      // Crop Modal Controls
+      // Preview Toolbar
       el.reopenCropBtn.addEventListener('click', openCropModal);
-      el.closeCropModalBtn.addEventListener('click', () => {
-        if (!currentImageDataUrl && rawSourceImage) {
-          applyPerspectiveFlatten(true);
-        } else {
-          closeCropModal();
+      el.toggleBwQuickBtn.addEventListener('click', () => {
+        bwEnhanceEnabled = !bwEnhanceEnabled;
+        applyPerspectiveFlatten(false);
+      });
+      el.previewPdfBtn.addEventListener('click', downloadCurrentDraftA4Pdf);
+      el.rescanBtn.addEventListener('click', () => {
+        if (rawSourceDataUrl) {
+          runGeminiOCR(rawSourceDataUrl.split(',')[1], 'image/jpeg');
         }
       });
-      el.cropRotateBtn.addEventListener('click', rotateRawSource90);
+      el.clearImageBtn.addEventListener('click', clearSelectedImage);
+      el.demoReceiptBtn.addEventListener('click', loadSampleReceipt);
+
+      // Live Filename Preview Updates
+      el.merchantInput.addEventListener('input', updateFilenamePreview);
+      el.dateInput.addEventListener('change', updateFilenamePreview);
+
+      // 4-Node Crop Modal Dragging (Mouse + Touch)
+      const handles = el.cropImageContainer.querySelectorAll('.crop-handle');
+      handles.forEach((handle) => {
+        const idx = parseInt(handle.getAttribute('data-node'), 10);
+        handle.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          activeDragNodeIndex = idx;
+        });
+        handle.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          activeDragNodeIndex = idx;
+        }, { passive: false });
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (activeDragNodeIndex >= 0) updateDraggedCorner(e.clientX, e.clientY);
+      });
+      window.addEventListener('touchmove', (e) => {
+        if (activeDragNodeIndex >= 0 && e.touches[0]) {
+          updateDraggedCorner(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      window.addEventListener('mouseup', () => { activeDragNodeIndex = -1; });
+      window.addEventListener('touchend', () => { activeDragNodeIndex = -1; });
+
+      // Crop Modal Buttons
+      el.closeCropModalBtn.addEventListener('click', closeCropModal);
+      el.cropRotateBtn.addEventListener('click', rotateSourceImage90);
       el.cropAutoSnapBtn.addEventListener('click', () => {
         if (aiSuggestedCorners) {
           cropCorners = aiSuggestedCorners.map(p => ({ ...p }));
           userAdjustedCorners = false;
-          updateCropOverlayUI();
+          renderCropOverlay();
           showToast('Snapped to AI-detected edges!', 'info');
         } else {
-          showToast('AI is still detecting or no edges found — drag corners manually.', 'info');
+          showToast('AI corners not detected yet—drag the 4 blue handles manually.', 'info');
         }
       });
       el.cropFullResetBtn.addEventListener('click', () => {
@@ -2395,101 +2279,92 @@
           { x: 0, y: 1000 }
         ];
         userAdjustedCorners = true;
-        updateCropOverlayUI();
+        renderCropOverlay();
       });
       el.cropModalBwBtn.addEventListener('click', () => {
         bwEnhanceEnabled = !bwEnhanceEnabled;
         el.cropModalBwLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
-        el.bwQuickLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
       });
-      el.applyFlattenBtn.addEventListener('click', () => applyPerspectiveFlatten(true));
-
-      // Preview Bar Quick Controls
-      el.toggleBwQuickBtn.addEventListener('click', () => {
-        bwEnhanceEnabled = !bwEnhanceEnabled;
-        el.bwQuickLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
-        el.cropModalBwLabel.textContent = bwEnhanceEnabled ? 'B&W: On' : 'B&W: Off';
-        applyPerspectiveFlatten(false);
+      el.applyFlattenBtn.addEventListener('click', () => {
+        applyPerspectiveFlatten(true);
+        closeCropModal();
       });
-      el.previewPdfBtn.addEventListener('click', downloadCurrentDraftPdf);
-      el.demoReceiptBtn.addEventListener('click', generateSampleReceipt);
-      el.rescanBtn.addEventListener('click', () => runGeminiOCR(rawSourceDataUrl || currentImageDataUrl));
-      el.clearImageBtn.addEventListener('click', clearActiveImage);
 
-      // Live Filename Preview updates
-      el.merchantInput.addEventListener('input', updateFilenamePreview);
-      el.dateInput.addEventListener('change', updateFilenamePreview);
-
+      // Form Submission
       el.receiptForm.addEventListener('submit', handleFormSubmit);
 
-      // Ledger Filters & Bulk PDF/CSV
-      el.searchInput.addEventListener('input', renderReceipts);
-      el.filterAccount.addEventListener('change', renderReceipts);
-      el.filterCategory.addEventListener('change', renderReceipts);
-      el.filterTaxOnly.addEventListener('change', renderReceipts);
-      el.bulkPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(false));
-      el.exportFilteredPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(true));
-      el.exportFilteredBtn.addEventListener('click', () => exportToCSV(true));
-
       // Accounts Modal
-      const openAccountsModal = () => {
-        renderAccountUI();
-        el.accountsModal.classList.remove('hidden');
-        setTimeout(() => el.newAccountNameInput.focus(), 50);
-      };
-      const closeAccountsModal = () => el.accountsModal.classList.add('hidden');
-
-      el.openAccountsBtn.addEventListener('click', openAccountsModal);
-      el.inlineAddAccountBtn.addEventListener('click', openAccountsModal);
-      el.closeAccountsModal.addEventListener('click', closeAccountsModal);
-      el.accountsModal.addEventListener('click', (e) => {
-        if (e.target === el.accountsModal) closeAccountsModal();
-      });
+      el.openAccountsBtn.addEventListener('click', () => el.accountsModal.classList.remove('hidden'));
+      el.inlineAddAccountBtn.addEventListener('click', () => el.accountsModal.classList.remove('hidden'));
+      el.closeAccountsModal.addEventListener('click', () => el.accountsModal.classList.add('hidden'));
       el.addAccountForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        addAccount(el.newAccountNameInput.value);
+        addNewAccount(el.newAccountNameInput.value);
         el.newAccountNameInput.value = '';
       });
 
-      // Setup Modal
-      el.openSetupBtn.addEventListener('click', openSetupModal);
-      el.closeSetupModal.addEventListener('click', closeSetupModal);
-      el.setupModal.addEventListener('click', (e) => {
-        if (e.target === el.setupModal) closeSetupModal();
-      });
-
+      // Setup & Settings Modal
+      el.openSetupBtn.addEventListener('click', () => el.setupModal.classList.remove('hidden'));
+      el.closeSetupModal.addEventListener('click', () => el.setupModal.classList.add('hidden'));
       el.toggleGeminiKeyBtn.addEventListener('click', () => {
         el.geminiKeyInput.type = el.geminiKeyInput.type === 'password' ? 'text' : 'password';
       });
-
       el.saveSettingsBtn.addEventListener('click', () => {
         geminiApiKey = el.geminiKeyInput.value.trim();
         webhookUrl = el.webhookUrlInput.value.trim();
         driveUploadFormat = el.driveFormatSelect.value;
+
         localStorage.setItem(STORAGE_KEY_GEMINI_KEY, geminiApiKey);
         localStorage.setItem(STORAGE_KEY_WEBHOOK, webhookUrl);
         localStorage.setItem(STORAGE_KEY_DRIVE_FORMAT, driveUploadFormat);
+
         updateConnectionUI();
         updateStats();
-        closeSetupModal();
-        showToast('V2 Settings saved in your browser!', 'success');
-        if ((rawSourceDataUrl || currentImageDataUrl) && geminiApiKey) {
-          runGeminiOCR(rawSourceDataUrl || currentImageDataUrl);
+        el.setupModal.classList.add('hidden');
+        showToast('Settings saved!', 'success');
+      });
+      el.testWebhookBtn.addEventListener('click', async () => {
+        const testUrl = el.webhookUrlInput.value.trim();
+        if (!testUrl) {
+          showToast('Paste your Web App URL first.', 'warning');
+          return;
+        }
+        showToast('Testing connection...', 'info');
+        try {
+          const resp = await fetch(testUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'test' })
+          });
+          const data = await resp.json();
+          if (data.status === 'success') {
+            showToast(data.message || 'Connected!', 'success');
+          } else {
+            throw new Error(data.message || 'Failed');
+          }
+        } catch (err) {
+          showToast(`Connection failed: ${err.message}`, 'error');
         }
       });
-      el.testWebhookBtn.addEventListener('click', testGoogleConnection);
-      el.copyScriptBtn.addEventListener('click', copyAppsScript);
+      el.copyScriptBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(el.gasCodeBlock.textContent);
+        showToast('V2 Apps Script copied to clipboard!', 'success');
+      });
 
-      el.exportCsvBtn.addEventListener('click', () => exportToCSV(false));
+      // Ledger Filters & Exports
+      el.searchInput.addEventListener('input', renderReceipts);
+      el.filterAccount.addEventListener('change', renderReceipts);
+      el.filterCategory.addEventListener('change', renderReceipts);
+      el.filterTaxOnly.addEventListener('change', renderReceipts);
+
+      el.exportCsvBtn.addEventListener('click', () => exportReceiptsCsv(receipts, 'TERATAK_All'));
+      el.exportFilteredBtn.addEventListener('click', () => exportReceiptsCsv(getFilteredReceipts(), 'TERATAK_Filtered'));
+      el.bulkPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(receipts, 'TERATAK'));
+      el.exportFilteredPdfBtn.addEventListener('click', () => downloadBulkA4Pdf(getFilteredReceipts(), 'TERATAK_Filtered'));
 
       // Viewer Modal
       el.closeViewerModal.addEventListener('click', () => el.viewerModal.classList.add('hidden'));
-      el.viewerModal.addEventListener('click', (e) => {
-        if (e.target === el.viewerModal) el.viewerModal.classList.add('hidden');
-      });
-      el.viewerDownloadPdfBtn.addEventListener('click', () => {
-        if (activeViewerRecord) downloadSingleReceiptPdf(activeViewerRecord);
-      });
+      el.viewerDownloadPdfBtn.addEventListener('click', () => downloadSingleRecordA4Pdf(activeViewerRecord));
 
       // Delete Modal
       el.cancelDeleteBtn.addEventListener('click', () => {
@@ -2500,23 +2375,15 @@
         if (pendingDeleteId) {
           receipts = receipts.filter(r => r.id !== pendingDeleteId);
           persistReceipts();
-          renderAccountUI();
           renderReceipts();
-          showToast('Receipt deleted.', 'info');
+          showToast('Receipt removed.', 'info');
         }
         pendingDeleteId = null;
         el.deleteModal.classList.add('hidden');
       });
     }
 
-    window.openViewer = openViewer;
-    window.downloadRecordPdfById = downloadRecordPdfById;
-    window.promptDelete = promptDelete;
-    window.resyncSingleReceipt = resyncSingleReceipt;
-    window.selectAccount = selectAccount;
-    window.removeAccount = removeAccount;
-
-    window.addEventListener('DOMContentLoaded', init);
+    init();
   </script>
 </body>
 </html>
